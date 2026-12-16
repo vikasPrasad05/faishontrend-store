@@ -1,6 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
-import { RotateCcw, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export default function ReturnsPolicyPage() {
   return (

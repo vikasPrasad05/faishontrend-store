@@ -1,17 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import { useShop } from '@/context/ShopContext';
 import { STORES } from '@/data/stores';
 import {
   Phone,
   Mail,
-  MapPin,
   Send,
   CheckCircle2,
-  Clock,
-  Headphones,
   Building,
 } from 'lucide-react';
 

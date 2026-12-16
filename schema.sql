@@ -49,3 +49,4 @@ CREATE TABLE IF NOT EXISTS customers (
   status TEXT NOT NULL DEFAULT 'Active',
   created_at INTEGER NOT NULL DEFAULT (unixepoch())
 );
+

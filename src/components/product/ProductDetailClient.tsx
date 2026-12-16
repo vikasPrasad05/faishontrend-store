@@ -38,7 +38,7 @@ export default function ProductDetailClient({
   useEffect(() => {
     if (isCustomLookup && typeof window !== 'undefined') {
       const slugParam = new URLSearchParams(window.location.search).get('slug');
-      setCustomSlug(slugParam);
+      queueMicrotask(() => setCustomSlug(slugParam));
     }
   }, [isCustomLookup]);
 

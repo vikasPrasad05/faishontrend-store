@@ -68,17 +68,6 @@ export const CATEGORIES: Category[] = [
   },
 ];
 
-export const VISUAL_CATEGORY_TILES = [
-  { name: 'Polo Shirts', slug: 'polos', categorySlug: 't-shirts-polos', count: '12+ Styles', image: '/clothing/tshirts/tshirt-20.jpg' },
-  { name: 'Knit Tees', slug: 'knit-tees', categorySlug: 't-shirts-polos', count: '10+ Styles', image: '/clothing/tshirts/tshirt-04.jpg' },
-  { name: 'Checked Shirts', slug: 'checked-shirts', categorySlug: 'shirts-overshirts', count: '14+ Styles', image: '/clothing/menswear/menswear-18.jpg' },
-  { name: 'Overshirts', slug: 'overshirts', categorySlug: 'shirts-overshirts', count: '8+ Styles', image: '/clothing/menswear/menswear-14.jpg' },
-  { name: 'Casual Jackets', slug: 'casual-jackets', categorySlug: 'jackets-outerwear', count: '6+ Styles', image: '/clothing/menswear/menswear-12.jpg' },
-  { name: 'Jeans', slug: 'jeans', categorySlug: 'denim-trousers', count: '18+ Styles', image: '/clothing/menswear/menswear-03.jpg' },
-  { name: 'Formal Wear', slug: 'business-shirts', categorySlug: 'formal-tailoring', count: '8+ Styles', image: '/clothing/menswear/menswear-23.jpg' },
-  { name: 'Resort Prints', slug: 'resort-shirts', categorySlug: 'shirts-overshirts', count: '6+ Styles', image: '/clothing/menswear/menswear-33.jpg' },
-];
-
 export const BRANDS = [
   { name: 'FaishonTrend Studio', slug: 'faishontrend-studio' },
   { name: 'Calvornis', slug: 'calvornis' },

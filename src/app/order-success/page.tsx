@@ -1,18 +1,13 @@
 'use client';
 
-import React, { useEffect, useState, Suspense } from 'react';
+import React, { Suspense } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 
 function OrderSuccessContent() {
-  const [orderId, setOrderId] = useState('FT-89412');
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const id = new URLSearchParams(window.location.search).get('orderId');
-      if (id) setOrderId(id);
-    }
-  }, []);
+  const searchParams = useSearchParams();
+  const orderId = searchParams.get('orderId') || 'FT-89412';
 
   return (
     <div className="bg-[#f5f3ee] min-h-screen py-16 lg:py-24">

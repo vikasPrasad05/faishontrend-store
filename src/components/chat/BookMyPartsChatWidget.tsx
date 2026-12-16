@@ -51,8 +51,6 @@ export default function BookMyPartsChatWidget() {
   const [view, setView] = useState<'home' | 'chat' | 'faq'>('home');
   const [selectedFaq, setSelectedFaq] = useState<FAQItem | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-
-  if (pathname?.startsWith('/admin')) return null;
   const [messages, setMessages] = useState<
     { sender: 'bot' | 'user'; text: string; time: string }[]
   >([
@@ -63,6 +61,8 @@ export default function BookMyPartsChatWidget() {
     },
   ]);
   const [inputMessage, setInputMessage] = useState('');
+
+  if (pathname?.startsWith('/admin')) return null;
 
   const filteredFaqs = FAQS.filter((faq) =>
     faq.question.toLowerCase().includes(searchQuery.toLowerCase())

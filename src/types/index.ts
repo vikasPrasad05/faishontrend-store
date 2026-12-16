@@ -75,17 +75,6 @@ export interface StoreLocation {
   hasShowroom: boolean;
 }
 
-export interface Review {
-  id: string;
-  author: string;
-  company?: string;
-  rating: number;
-  date: string;
-  title: string;
-  comment: string;
-  verifiedPurchase: boolean;
-}
-
 export interface Order {
   id: string;
   customerEmail?: string;

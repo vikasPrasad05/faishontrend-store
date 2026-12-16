@@ -1,6 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
-import { Award, ShieldCheck, MapPin, Wrench } from 'lucide-react';
 
 export default function WarrantyPage() {
   return (

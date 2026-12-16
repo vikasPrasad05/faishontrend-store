@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { Product, CartItem, Order, BulkQuote, ContactQuery } from '@/types';
 import { PRODUCTS as INITIAL_PRODUCTS } from '@/data/products';
 
@@ -218,43 +218,45 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
   // Load state from localStorage on mount (before enabling save effects)
   useEffect(() => {
-    try {
-      const storedProducts = localStorage.getItem('faishontrend_products_v1');
-      if (storedProducts) setProducts(JSON.parse(storedProducts));
+    queueMicrotask(() => {
+      try {
+        const storedProducts = localStorage.getItem('faishontrend_products_v1');
+        if (storedProducts) setProducts(JSON.parse(storedProducts));
 
-      const storedCart = localStorage.getItem('induspro_cart');
-      if (storedCart) setCart(JSON.parse(storedCart));
+        const storedCart = localStorage.getItem('induspro_cart');
+        if (storedCart) setCart(JSON.parse(storedCart));
 
-      const storedWishlist = localStorage.getItem('induspro_wishlist');
-      if (storedWishlist) setWishlist(JSON.parse(storedWishlist));
+        const storedWishlist = localStorage.getItem('induspro_wishlist');
+        if (storedWishlist) setWishlist(JSON.parse(storedWishlist));
 
-      const storedRecent = localStorage.getItem('induspro_recent');
-      if (storedRecent) setRecentlyViewed(JSON.parse(storedRecent));
+        const storedRecent = localStorage.getItem('induspro_recent');
+        if (storedRecent) setRecentlyViewed(JSON.parse(storedRecent));
 
-      const storedOrders = localStorage.getItem('faishontrend_orders_v1');
-      if (storedOrders) {
-        const parsed = JSON.parse(storedOrders) as Order[];
-        if (Array.isArray(parsed)) {
-          setOrders(parsed.filter((o) => !DEMO_ORDER_IDS.has(o.id)));
+        const storedOrders = localStorage.getItem('faishontrend_orders_v1');
+        if (storedOrders) {
+          const parsed = JSON.parse(storedOrders) as Order[];
+          if (Array.isArray(parsed)) {
+            setOrders(parsed.filter((o) => !DEMO_ORDER_IDS.has(o.id)));
+          }
         }
+
+        const storedUser = localStorage.getItem('faishontrend_user_v1');
+        if (storedUser) setUser(JSON.parse(storedUser));
+
+        const storedCustomers = localStorage.getItem('faishontrend_customers_v1');
+        if (storedCustomers) setCustomers(JSON.parse(storedCustomers));
+
+        const storedQuotes = localStorage.getItem('induspro_bulk_quotes');
+        if (storedQuotes) setBulkQuotes(JSON.parse(storedQuotes));
+
+        const storedQueries = localStorage.getItem('induspro_contact_queries');
+        if (storedQueries) setContactQueries(JSON.parse(storedQueries));
+      } catch {
+        // LocalStorage access fallback
+      } finally {
+        setHasHydrated(true);
       }
-
-      const storedUser = localStorage.getItem('faishontrend_user_v1');
-      if (storedUser) setUser(JSON.parse(storedUser));
-
-      const storedCustomers = localStorage.getItem('faishontrend_customers_v1');
-      if (storedCustomers) setCustomers(JSON.parse(storedCustomers));
-
-      const storedQuotes = localStorage.getItem('induspro_bulk_quotes');
-      if (storedQuotes) setBulkQuotes(JSON.parse(storedQuotes));
-
-      const storedQueries = localStorage.getItem('induspro_contact_queries');
-      if (storedQueries) setContactQueries(JSON.parse(storedQueries));
-    } catch {
-      // LocalStorage access fallback
-    } finally {
-      setHasHydrated(true);
-    }
+    });
 
     // Fetch live shared state from Cloudflare D1 Worker API
     (async () => {

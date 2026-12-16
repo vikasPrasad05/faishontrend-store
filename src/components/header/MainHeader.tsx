@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { Menu, User, ShoppingCart } from 'lucide-react';
 import TopUtilityBar from './TopUtilityBar';
 import SearchBar from './SearchBar';

@@ -96,12 +96,14 @@ export default function AdminPanelPage() {
   const [authError, setAuthError] = useState('');
 
   React.useEffect(() => {
-    try {
-      if (sessionStorage.getItem('faishontrend_admin_auth') === 'true') {
-        setIsAdminAuthed(true);
-      }
-    } catch {}
-    setAuthChecked(true);
+    queueMicrotask(() => {
+      try {
+        if (sessionStorage.getItem('faishontrend_admin_auth') === 'true') {
+          setIsAdminAuthed(true);
+        }
+      } catch {}
+      setAuthChecked(true);
+    });
   }, []);
 
   const handleAdminLogin = (e: React.FormEvent) => {
