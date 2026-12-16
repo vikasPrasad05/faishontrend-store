@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, User } from 'lucide-react';
+import { Menu, User, ShoppingCart } from 'lucide-react';
 import TopUtilityBar from './TopUtilityBar';
 import SearchBar from './SearchBar';
 import CategoryNav from './CategoryNav';
@@ -147,9 +147,14 @@ export default function MainHeader() {
               onClick={() => setIsDrawerOpen(true)}
               aria-live="polite"
               aria-label={`Cart with ${cartCount} items`}
-              className="text-[14px] sm:text-[15px] tracking-[0.02em] text-[#1a1a1a] hover:underline underline-offset-4 decoration-1 cursor-pointer py-1 whitespace-nowrap"
+              className="relative p-1.5 text-[#1a1a1a] hover:opacity-70 transition-opacity cursor-pointer flex items-center justify-center"
             >
-              Cart ({cartCount})
+              <ShoppingCart className="w-5 h-5 stroke-[1.5]" />
+              {cartCount > 0 && (
+                <span className="absolute -top-0.5 -right-1 text-[11px] font-medium leading-none text-[#8a5a1f]">
+                  {cartCount}
+                </span>
+              )}
             </button>
           </div>
         </div>
