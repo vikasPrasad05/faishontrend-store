@@ -4,17 +4,17 @@ import ProductListingView from '@/components/product/ProductListingView';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'All Industrial Tools & Machinery Catalog | IndusPro',
+  title: 'All Collections | FaishonTrend',
   description:
-    'Browse our comprehensive inventory of heavy-duty power tools, pneumatic compressors, cutting machines, hand tools and ISI safety equipment with GST input credit.',
+    'Explore our curated collection of cotton polos, casual shirts, linen overshirts, outerwear, and denim jeans.',
 };
 
 export default function CollectionsPage() {
   return (
     <ProductListingView
       initialProducts={PRODUCTS}
-      categoryTitle="All Industrial Tools & Machinery"
-      categoryDescription="Explore India's leading catalog of certified power tools, air compressors, inverter welding machines, hand tools, and safety gear with full manufacturer warranty and GST tax invoicing."
+      categoryTitle="All Collections"
+      categoryDescription="Explore our complete wardrobe of breathable cotton polos, checked and textured shirts, outerwear jackets, and straight-cut denim jeans."
     />
   );
 }

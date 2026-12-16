@@ -1,193 +1,92 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
-import { Target, MapPin } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
-interface StoreInfo {
-  area: string;
-  lines: string[];
-  phone: string;
-  mapUrl: string;
-}
-
-const AHMEDABAD_STORES: StoreInfo[] = [
+const AHMEDABAD_STORES = [
   {
     area: 'Kathwada',
     lines: [
-      '15-16, Road Number 5',
+      '15–16, Road Number 5',
       'Kathwada GIDC, Odhav Industrial Estate',
-      'Odhav, Ahmedabad,',
-      'Gujarat 382350',
+      'Ahmedabad, Gujarat 382350',
     ],
-    phone: '98250-43422',
+    phone: '+91 98250 43422',
     mapUrl: 'https://maps.google.com/?q=Kathwada+GIDC+Ahmedabad',
   },
   {
     area: 'Vatva',
     lines: [
-      '42, 43, Maruti Shopping Centre,',
-      'Ramol Chokdi, Phase IV, Vatva',
-      'GIDC, Ahmedabad, Gujarat',
-      '382445',
+      '42–43, Maruti Shopping Centre',
+      'Ramol Chokdi, Phase IV, Vatva GIDC',
+      'Ahmedabad, Gujarat 382445',
     ],
-    phone: '81540-11884',
+    phone: '+91 81540 11884',
     mapUrl: 'https://maps.google.com/?q=Vatva+GIDC+Phase+IV+Ahmedabad',
   },
   {
     area: 'Changodar',
     lines: [
-      '23, Shree Sharan Business Park,',
-      'Sarkhej Bavla Rd, opp. Satyam',
-      'Mall, Changodar, Ahmedabad,',
-      'Gujarat 382213',
+      '23, Shree Sharan Business Park',
+      'Sarkhej Bavla Rd, opp. Satyam Mall',
+      'Changodar, Ahmedabad, Gujarat 382213',
     ],
-    phone: '81540-11883',
+    phone: '+91 81540 11883',
     mapUrl: 'https://maps.google.com/?q=Changodar+Industrial+Ahmedabad',
   },
 ];
 
 export default function AhmedabadStoresSection() {
   return (
-    <section className="bg-white py-8 sm:py-10 border-b border-slate-200 select-none">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="border-b border-slate-200 pb-3 mb-6 sm:mb-8">
-          <div className="w-12 h-[3px] bg-[#E50914] mb-2.5" />
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            Our Stores in Ahmedabad
-          </h2>
-          <p className="text-xs sm:text-[13px] text-slate-500 mt-1 max-w-3xl leading-relaxed">
-            Visit our retail shop to explore a wide range of high-quality products tailored to meet all your needs. Discover great deals and exceptional service, all in one place
-          </p>
-        </div>
-
-        {/* Content: Stores List (Left) + Visual Map (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: 3 Stores Information */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 pt-1">
-            {AHMEDABAD_STORES.map((store) => (
-              <div key={store.area} className="flex flex-col justify-between">
-                <div>
-                  {/* Location Title */}
-                  <div className="flex items-center gap-1.5 font-bold text-sm text-slate-900 mb-2.5">
-                    <span className="text-[#E50914] text-xs">
-                      <Target className="w-3.5 h-3.5 text-[#E50914]" />
-                    </span>
-                    <span>@{store.area}</span>
-                  </div>
-
-                  {/* Address Lines */}
-                  <div className="text-xs text-slate-600 leading-relaxed space-y-0.5">
-                    {store.lines.map((line, idx) => (
-                      <p key={idx}>{line}</p>
-                    ))}
-                  </div>
-
-                  {/* Phone Number */}
-                  <div className="font-bold text-xs text-slate-900 mt-3.5">
-                    {store.phone}
-                  </div>
-                </div>
-
-                {/* Map Link */}
-                <div className="mt-3">
-                  <a
-                    href={store.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#E50914] hover:underline cursor-pointer"
-                  >
-                    <span>On the map</span>
-                    <span className="text-[11px]">&gt;</span>
-                  </a>
-                </div>
-              </div>
-            ))}
+    <section className="bg-[#ebe7df] border-b border-[#d9d5cc] py-16 lg:py-24 select-none">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 mb-12 pb-10 border-b border-[#d9d5cc]">
+          <div className="lg:col-span-5">
+            <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a] mb-3">
+              Our stores
+            </p>
+            <h2 className="font-editorial text-[28px] sm:text-[36px] font-normal text-[#1a1a1a] leading-[1.2]">
+              A tactile experience in Ahmedabad
+            </h2>
           </div>
-
-          {/* Right: Map Graphic with BookMyParts Location Markers & Yellow Corners */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative w-full aspect-[4/3] rounded-sm overflow-hidden border border-slate-200 shadow-xs bg-slate-50">
-              {/* Map Base Image */}
-              <Image
-                src="/stores/ahmedabad-map.jpg"
-                alt="Bookmyparts Ahmedabad Stores Map"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 40vw"
-              />
-
-              {/* Top-Left Yellow Triangle Accent */}
-              <div
-                className="absolute top-0 left-0 w-0 h-0 z-20 pointer-events-none"
-                style={{
-                  borderTop: '36px solid #FFC107',
-                  borderRight: '36px solid transparent',
-                }}
-              />
-
-              {/* Bottom-Right Yellow Triangle Accent */}
-              <div
-                className="absolute bottom-0 right-0 w-0 h-0 z-20 pointer-events-none"
-                style={{
-                  borderBottom: '36px solid #FFC107',
-                  borderLeft: '36px solid transparent',
-                }}
-              />
-
-              {/* Store Map Markers Overlay */}
-              {/* Marker 1: Naroda Industrial */}
-              <div className="absolute top-[16%] right-[12%] z-10 flex items-center gap-1 group cursor-pointer drop-shadow-sm">
-                <div className="w-5 h-5 rounded-full bg-[#E50914] border border-white flex items-center justify-center text-white shadow-xs">
-                  <MapPin className="w-3 h-3" />
-                </div>
-                <span className="bg-white/95 text-[9px] font-bold text-slate-800 px-1.5 py-0.5 rounded shadow-xs border border-slate-200 line-clamp-1">
-                  Bookmyparts Naroda Industrial..
-                </span>
-              </div>
-
-              {/* Marker 2: Industrial Odhav */}
-              <div className="absolute top-[40%] right-[6%] z-10 flex items-center gap-1 group cursor-pointer drop-shadow-sm">
-                <div className="w-5 h-5 rounded-full bg-[#E50914] border border-white flex items-center justify-center text-white shadow-xs">
-                  <MapPin className="w-3 h-3" />
-                </div>
-                <span className="bg-white/95 text-[9px] font-bold text-slate-800 px-1.5 py-0.5 rounded shadow-xs border border-slate-200 line-clamp-1">
-                  BookMyParts Industrial..
-                </span>
-              </div>
-
-              {/* Marker 3: Network Pvt. Ltd. (Central) */}
-              <div className="absolute top-[35%] left-[45%] z-10 flex items-center gap-1 group cursor-pointer drop-shadow-sm">
-                <div className="w-5 h-5 rounded-full bg-[#E50914] border border-white flex items-center justify-center text-white shadow-xs">
-                  <MapPin className="w-3 h-3" />
-                </div>
-                <span className="bg-white/95 text-[9px] font-bold text-slate-800 px-1.5 py-0.5 rounded shadow-xs border border-slate-200 line-clamp-1">
-                  Bookmyparts Network Pvt. Ltd.
-                </span>
-              </div>
-
-              {/* Marker 4: Vatva Industrial */}
-              <div className="absolute bottom-[28%] right-[18%] z-10 flex items-center gap-1 group cursor-pointer drop-shadow-sm">
-                <div className="w-5 h-5 rounded-full bg-[#E50914] border border-white flex items-center justify-center text-white shadow-xs">
-                  <MapPin className="w-3 h-3" />
-                </div>
-                <span className="bg-white/95 text-[9px] font-bold text-slate-800 px-1.5 py-0.5 rounded shadow-xs border border-slate-200 line-clamp-1">
-                  Bookmyparts Vatva Industrial..
-                </span>
-              </div>
-
-              {/* Marker 5: Changodar */}
-              <div className="absolute bottom-[18%] left-[12%] z-10 flex items-center gap-1 group cursor-pointer drop-shadow-sm">
-                <div className="w-5 h-5 rounded-full bg-[#E50914] border border-white flex items-center justify-center text-white shadow-xs">
-                  <MapPin className="w-3 h-3" />
-                </div>
-                <span className="bg-white/95 text-[9px] font-bold text-slate-800 px-1.5 py-0.5 rounded shadow-xs border border-slate-200 line-clamp-1">
-                  Bookmyparts Changodar..
-                </span>
-              </div>
+          <div className="lg:col-span-7 flex flex-col justify-end">
+            <p className="text-[15px] text-[#333333] leading-[1.6] max-w-[52ch] mb-5">
+              Visit our showrooms in Ahmedabad to experience seasonal fabrics in person, consult our styling team, and arrange immediate dispatch.
+            </p>
+            <div>
+              <Link href="/contact" className="link-cta">
+                <span>Contact our showrooms</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.5]" />
+              </Link>
             </div>
           </div>
+        </div>
+
+        {/* 3-Column Store Directory */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+          {AHMEDABAD_STORES.map((store) => (
+            <div key={store.area} className="space-y-3">
+              <h3 className="font-editorial text-[22px] text-[#1a1a1a]">
+                {store.area}
+              </h3>
+              <div className="text-[13px] text-[#333333] leading-[1.65]">
+                {store.lines.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </div>
+              <p className="text-[13px] text-[#6a6a6a] pt-1">{store.phone}</p>
+              <a
+                href={store.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-cta text-[13px] pt-1"
+              >
+                <span>View on map</span>
+                <ArrowRight className="w-3.5 h-3.5 stroke-[1.5]" />
+              </a>
+            </div>
+          ))}
         </div>
       </div>
     </section>

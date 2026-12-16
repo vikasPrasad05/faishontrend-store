@@ -14,73 +14,60 @@ export default function MobileBottomBar({ onOpenCategories }: MobileBottomBarPro
   const pathname = usePathname();
   const { cartCount, wishlist, setIsDrawerOpen } = useShop();
 
-  // Don't render on checkout page or admin to avoid distractions
   if (pathname === '/checkout' || pathname?.startsWith('/admin')) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-lg md:hidden">
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#f5f3ee] border-t border-[#d9d5cc] md:hidden">
       <div className="grid grid-cols-5 h-14 items-center">
-        {/* Home */}
         <Link
           href="/"
-          className={`flex flex-col items-center justify-center h-full text-[10px] font-medium transition ${
-            pathname === '/' ? 'text-amber-600' : 'text-slate-600 hover:text-slate-900'
+          className={`flex flex-col items-center justify-center h-full text-[11px] transition-colors ${
+            pathname === '/' ? 'text-[#1a1a1a] font-medium' : 'text-[#6a6a6a]'
           }`}
         >
-          <Home className="w-5 h-5 mb-0.5" />
+          <Home className="w-4 h-4 mb-0.5 stroke-[1.5]" />
           <span>Home</span>
         </Link>
 
-        {/* Categories */}
         <button
           type="button"
           onClick={onOpenCategories}
-          className="flex flex-col items-center justify-center h-full text-[10px] font-medium text-slate-600 hover:text-slate-900 transition"
+          className="flex flex-col items-center justify-center h-full text-[11px] text-[#6a6a6a] hover:text-[#1a1a1a] cursor-pointer"
         >
-          <Grid className="w-5 h-5 mb-0.5" />
-          <span>Categories</span>
+          <Grid className="w-4 h-4 mb-0.5 stroke-[1.5]" />
+          <span>Catalogue</span>
         </button>
 
-        {/* Search */}
         <Link
           href="/search"
-          className={`flex flex-col items-center justify-center h-full text-[10px] font-medium transition ${
-            pathname === '/search' ? 'text-amber-600' : 'text-slate-600 hover:text-slate-900'
+          className={`flex flex-col items-center justify-center h-full text-[11px] transition-colors ${
+            pathname === '/search' ? 'text-[#1a1a1a] font-medium' : 'text-[#6a6a6a]'
           }`}
         >
-          <Search className="w-5 h-5 mb-0.5" />
+          <Search className="w-4 h-4 mb-0.5 stroke-[1.5]" />
           <span>Search</span>
         </Link>
 
-        {/* Wishlist */}
         <Link
           href="/account?tab=wishlist"
-          className={`flex flex-col items-center justify-center h-full text-[10px] font-medium relative transition ${
-            pathname.includes('wishlist') ? 'text-amber-600' : 'text-slate-600 hover:text-slate-900'
+          className={`flex flex-col items-center justify-center h-full text-[11px] relative transition-colors ${
+            pathname.includes('wishlist') ? 'text-[#1a1a1a] font-medium' : 'text-[#6a6a6a]'
           }`}
         >
-          <Heart className="w-5 h-5 mb-0.5" />
-          <span>Wishlist</span>
+          <Heart className="w-4 h-4 mb-0.5 stroke-[1.5]" />
+          <span>Saved</span>
           {wishlist.length > 0 && (
-            <span className="absolute top-1 right-5 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">
-              {wishlist.length}
-            </span>
+            <span className="text-[9px] text-[#1a1a1a] ml-0.5">({wishlist.length})</span>
           )}
         </Link>
 
-        {/* Cart */}
         <button
           type="button"
           onClick={() => setIsDrawerOpen(true)}
-          className="flex flex-col items-center justify-center h-full text-[10px] font-medium text-slate-600 hover:text-slate-900 relative transition"
+          className="flex flex-col items-center justify-center h-full text-[11px] text-[#6a6a6a] hover:text-[#1a1a1a] cursor-pointer"
         >
-          <ShoppingBag className="w-5 h-5 mb-0.5" />
-          <span>Cart</span>
-          {cartCount > 0 && (
-            <span className="absolute top-1 right-5 w-4 h-4 rounded-full bg-amber-500 text-slate-950 text-[9px] font-black flex items-center justify-center">
-              {cartCount}
-            </span>
-          )}
+          <ShoppingBag className="w-4 h-4 mb-0.5 stroke-[1.5]" />
+          <span>Cart ({cartCount})</span>
         </button>
       </div>
     </div>

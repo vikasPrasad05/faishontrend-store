@@ -3,16 +3,7 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import {
-  X,
-  ShoppingBag,
-  Plus,
-  Minus,
-  Trash2,
-  ArrowRight,
-  ShieldCheck,
-  Truck,
-} from 'lucide-react';
+import { X, Plus, Minus, Trash2 } from 'lucide-react';
 import { useShop } from '@/context/ShopContext';
 
 export default function CartDrawer() {
@@ -28,7 +19,6 @@ export default function CartDrawer() {
     cartCount,
   } = useShop();
 
-  // Close on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isDrawerOpen) {
@@ -42,91 +32,70 @@ export default function CartDrawer() {
   if (!isDrawerOpen) return null;
 
   const freeShippingThreshold = 999;
-  const progressPercent = Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));
   const amountNeeded = Math.max(0, freeShippingThreshold - subtotal);
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
-      {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs transition-opacity duration-300"
+        className="fixed inset-0 bg-[#1a1a1a]/45 transition-opacity"
         onClick={() => setIsDrawerOpen(false)}
       />
 
       <div className="fixed inset-y-0 right-0 max-w-md w-full flex">
-        <div className="w-full bg-white shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
+        <div className="w-full bg-[#f5f3ee] border-l border-[#d9d5cc] flex flex-col">
           {/* Header */}
-          <div className="p-4 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
-            <div className="flex items-center gap-2">
-              <ShoppingBag className="w-5 h-5 text-amber-400" />
-              <h2 className="font-bold text-base">Your Industrial Cart</h2>
-              <span className="text-xs bg-amber-500 text-slate-950 font-black px-2 py-0.5 rounded-full">
-                {cartCount}
-              </span>
-            </div>
+          <div className="px-6 h-16 flex items-center justify-between border-b border-[#d9d5cc]">
+            <h2 className="font-editorial text-2xl font-normal text-[#1a1a1a]">
+              Cart ({cartCount})
+            </h2>
             <button
               type="button"
               onClick={() => setIsDrawerOpen(false)}
-              className="p-1 text-slate-400 hover:text-white rounded-lg transition"
+              className="p-2 text-[#1a1a1a] hover:opacity-60 transition-opacity cursor-pointer"
               aria-label="Close cart drawer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5 stroke-[1.5]" />
             </button>
           </div>
 
-          {/* Free Shipping Meter */}
-          <div className="p-3 bg-amber-50/70 border-b border-amber-200/60 text-xs">
-            <div className="flex items-center justify-between mb-1.5 font-medium text-slate-800">
-              <div className="flex items-center gap-1.5">
-                <Truck className="w-4 h-4 text-amber-600" />
-                {amountNeeded > 0 ? (
-                  <span>
-                    Add <strong className="text-amber-800">₹{amountNeeded.toLocaleString('en-IN')}</strong> more for <strong>FREE Pan-India Delivery</strong>
-                  </span>
-                ) : (
-                  <span className="text-emerald-700 font-bold">
-                    ✓ You have qualified for FREE Pan-India Delivery!
-                  </span>
-                )}
-              </div>
-              <span className="font-bold text-slate-600">{progressPercent}%</span>
-            </div>
-            <div className="w-full bg-amber-200/80 rounded-full h-1.5 overflow-hidden">
-              <div
-                className={`h-full transition-all duration-300 ${
-                  progressPercent >= 100 ? 'bg-emerald-500' : 'bg-amber-500'
-                }`}
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
+          {/* Shipping Note */}
+          <div className="px-6 py-3 bg-[#ebe7df] border-b border-[#d9d5cc] text-[12px] text-[#333333]">
+            {amountNeeded > 0 ? (
+              <span>
+                Add ₹{amountNeeded.toLocaleString('en-IN')} more for complimentary pan-India dispatch.
+              </span>
+            ) : (
+              <span>Complimentary pan-India dispatch unlocked.</span>
+            )}
           </div>
 
-          {/* Cart Items List */}
-          <div className="flex-1 overflow-y-auto p-4 divide-y divide-slate-100">
+          {/* Items */}
+          <div className="flex-1 overflow-y-auto px-6 py-6">
             {cart.length === 0 ? (
-              <div className="h-full flex flex-col items-center justify-center text-center p-6">
-                <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-4">
-                  <ShoppingBag className="w-8 h-8" />
-                </div>
-                <h3 className="text-base font-bold text-slate-900 mb-1">
+              <div className="py-20 text-center space-y-4">
+                <p className="font-editorial text-2xl text-[#1a1a1a]">
                   Your cart is currently empty
-                </h3>
-                <p className="text-xs text-slate-500 max-w-xs mb-6">
-                  Browse through thousands of power tools, air compressors, and safety equipment with GST input credit.
                 </p>
-                <Link
-                  href="/collections"
+                <p className="text-[13px] text-[#6a6a6a]">
+                  Explore our catalogue of precision tools and workshop equipment.
+                </p>
+                <button
+                  type="button"
                   onClick={() => setIsDrawerOpen(false)}
-                  className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-6 py-2.5 rounded-lg text-xs transition shadow-sm"
+                  className="btn-aesop-ghost mt-2"
                 >
-                  Start Shopping Tools
-                </Link>
+                  Continue browsing
+                </button>
               </div>
             ) : (
-              <div className="space-y-4">
+              <div className="divide-y divide-[#d9d5cc]">
                 {cart.map((item) => (
-                  <div key={item.product.id} className="pt-4 first:pt-0 flex gap-3">
-                    <div className="relative w-20 h-20 bg-slate-50 rounded-lg border border-slate-200 overflow-hidden shrink-0">
+                  <div key={item.product.id} className="py-5 flex gap-4">
+                    <Link
+                      href={`/product/${item.product.slug}`}
+                      onClick={() => setIsDrawerOpen(false)}
+                      className="relative w-20 h-20 bg-[#ebe7df] shrink-0 overflow-hidden"
+                    >
                       <Image
                         src={item.product.images[0]}
                         alt={item.product.name}
@@ -134,69 +103,57 @@ export default function CartDrawer() {
                         className="object-cover"
                         sizes="80px"
                       />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between gap-2">
+                    </Link>
+
+                    <div className="flex-1 min-w-0 flex flex-col justify-between">
+                      <div>
+                        <p className="text-[11px] text-[#6a6a6a] uppercase tracking-[0.04em]">
+                          {item.product.brand}
+                        </p>
                         <Link
                           href={`/product/${item.product.slug}`}
                           onClick={() => setIsDrawerOpen(false)}
-                          className="text-xs font-bold text-slate-900 hover:text-amber-600 transition line-clamp-2"
+                          className="text-[14px] text-[#1a1a1a] hover:underline underline-offset-4 line-clamp-2 leading-snug mt-0.5 block"
                         >
                           {item.product.name}
                         </Link>
-                        <button
-                          type="button"
-                          onClick={() => removeFromCart(item.product.id)}
-                          className="text-slate-400 hover:text-rose-600 p-0.5 transition shrink-0"
-                          aria-label="Remove item"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-
-                      <div className="flex items-center gap-2 mt-1">
-                        <span className="text-[10px] font-mono text-slate-500 bg-slate-100 px-1 py-0.5 rounded">
-                          {item.product.sku}
-                        </span>
-                        <span className="text-[10px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded font-medium">
-                          Incl. {item.product.gstPercentage}% GST
-                        </span>
                       </div>
 
                       <div className="flex items-center justify-between mt-3">
-                        {/* Quantity Controller */}
-                        <div className="flex items-center border border-slate-200 rounded-md overflow-hidden bg-slate-50">
+                        <div className="flex items-center border border-[#d9d5cc]">
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
-                            className="p-1 hover:bg-slate-200 text-slate-600 transition"
+                            className="p-1.5 text-[#333333] hover:text-[#1a1a1a] cursor-pointer"
                             aria-label="Decrease quantity"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
-                          <span className="px-2.5 text-xs font-bold text-slate-800">
+                          <span className="w-7 text-center text-[12px] text-[#1a1a1a]">
                             {item.quantity}
                           </span>
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
-                            className="p-1 hover:bg-slate-200 text-slate-600 transition"
+                            className="p-1.5 text-[#333333] hover:text-[#1a1a1a] cursor-pointer"
                             aria-label="Increase quantity"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
                         </div>
 
-                        {/* Price */}
-                        <div className="text-right">
-                          <span className="text-xs font-bold text-slate-900">
+                        <div className="flex items-center gap-3">
+                          <span className="text-[14px] text-[#1a1a1a]">
                             ₹{(item.product.price * item.quantity).toLocaleString('en-IN')}
                           </span>
-                          {item.quantity > 1 && (
-                            <span className="block text-[10px] text-slate-400">
-                              (₹{item.product.price.toLocaleString('en-IN')} each)
-                            </span>
-                          )}
+                          <button
+                            type="button"
+                            onClick={() => removeFromCart(item.product.id)}
+                            className="text-[#6a6a6a] hover:text-[#8b2e2e] transition-colors cursor-pointer"
+                            aria-label="Remove item"
+                          >
+                            <Trash2 className="w-3.5 h-3.5 stroke-[1.5]" />
+                          </button>
                         </div>
                       </div>
                     </div>
@@ -206,59 +163,41 @@ export default function CartDrawer() {
             )}
           </div>
 
-          {/* Footer Summary */}
+          {/* Summary Footer */}
           {cart.length > 0 && (
-            <div className="p-4 bg-slate-50 border-t border-slate-200 space-y-3">
-              <div className="space-y-1.5 text-xs">
-                <div className="flex justify-between text-slate-600">
-                  <span>Subtotal (Inclusive of GST)</span>
-                  <span className="font-semibold text-slate-900">
-                    ₹{subtotal.toLocaleString('en-IN')}
+            <div className="p-6 bg-[#ffffff] border-t border-[#d9d5cc] space-y-4">
+              <div className="space-y-1.5 text-[13px]">
+                <div className="flex justify-between text-[#6a6a6a]">
+                  <span>Subtotal (incl. ₹{Math.round(totalGst).toLocaleString('en-IN')} GST)</span>
+                  <span className="text-[#1a1a1a]">₹{subtotal.toLocaleString('en-IN')}</span>
+                </div>
+                <div className="flex justify-between text-[#6a6a6a]">
+                  <span>Shipping</span>
+                  <span className="text-[#1a1a1a]">
+                    {shippingCost === 0 ? 'Complimentary' : `₹${shippingCost}`}
                   </span>
                 </div>
-                <div className="flex justify-between text-slate-500 text-[11px]">
-                  <span>Approx. Included GST Component</span>
-                  <span>₹{totalGst.toLocaleString('en-IN')}</span>
-                </div>
-                <div className="flex justify-between text-slate-600">
-                  <span>Shipping & Handling</span>
-                  <span className="font-semibold">
-                    {shippingCost === 0 ? (
-                      <span className="text-emerald-600 font-bold">FREE</span>
-                    ) : (
-                      `₹${shippingCost}`
-                    )}
-                  </span>
-                </div>
-                <div className="border-t border-slate-200 pt-2 flex justify-between text-sm font-black text-slate-900">
-                  <span>Payable Total</span>
-                  <span className="text-base text-slate-950 font-black">
-                    ₹{(subtotal + shippingCost).toLocaleString('en-IN')}
-                  </span>
+                <div className="flex justify-between pt-2 border-t border-[#d9d5cc] text-[15px] text-[#1a1a1a]">
+                  <span>Total</span>
+                  <span>₹{(subtotal + shippingCost).toLocaleString('en-IN')}</span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 pt-1">
+              <div className="grid grid-cols-2 gap-3">
                 <Link
                   href="/cart"
                   onClick={() => setIsDrawerOpen(false)}
-                  className="w-full text-center py-2.5 px-4 text-xs font-bold border border-slate-300 hover:border-slate-900 text-slate-800 rounded-lg transition"
+                  className="btn-aesop-ghost text-center"
                 >
-                  View Full Cart
+                  View cart
                 </Link>
                 <Link
                   href="/checkout"
                   onClick={() => setIsDrawerOpen(false)}
-                  className="w-full text-center py-2.5 px-4 text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-lg flex items-center justify-center gap-1.5 transition shadow-sm"
+                  className="btn-aesop text-center"
                 >
-                  <span>Checkout</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  Checkout
                 </Link>
-              </div>
-
-              <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500 pt-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                <span>100% Tax Invoiced • COD Verified • Easy Returns</span>
               </div>
             </div>
           )}

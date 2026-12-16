@@ -2,150 +2,192 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown } from 'lucide-react';
 
 interface NavItem {
   id: string;
   name: string;
   href: string;
-  badge?: string;
-  subcategories?: { name: string; href: string }[];
+  leadLabel?: string;
+  groups?: {
+    heading: string;
+    links: { name: string; href: string }[];
+  }[];
 }
 
 const NAV_ITEMS: NavItem[] = [
   {
-    id: 'power-tools',
-    name: 'POWER TOOLS',
-    href: '/collections/power-tools',
-    subcategories: [
-      { name: 'Angle Grinders', href: '/collections/grinders' },
-      { name: 'Rotary Hammers & SDS', href: '/collections/rotary-hammers' },
-      { name: 'Circular & Mitre Saws', href: '/collections/saws' },
-      { name: 'Impact Wrenches', href: '/collections/impact-wrenches' },
-      { name: 'Demolition Breakers', href: '/collections/demolition-hammers' },
-      { name: 'Marble Cutters', href: '/collections/marble-cutters' },
-      { name: 'Polishers & Sanders', href: '/collections/polishers' },
-      { name: 'Welding Machines', href: '/collections/welding-machines' },
+    id: 'shop-all',
+    name: 'Shop all',
+    href: '/collections',
+  },
+  {
+    id: 't-shirts-polos',
+    name: 'T-Shirts & Polos',
+    href: '/collections/t-shirts-polos',
+    leadLabel: 'Discover T-Shirts & Polos',
+    groups: [
+      {
+        heading: 'Tops & Polos',
+        links: [
+          { name: 'Polo Shirts', href: '/collections/polos' },
+          { name: 'Knit & Summer Tees', href: '/collections/knit-tees' },
+          { name: 'Oversized & Graphic Tees', href: '/collections/oversized-tees' },
+        ],
+      },
+      {
+        heading: 'Knitwear',
+        links: [
+          { name: 'Ribbed Turtlenecks', href: '/collections/turtlenecks' },
+          { name: 'All T-Shirts & Polos', href: '/collections/t-shirts-polos' },
+        ],
+      },
     ],
   },
   {
-    id: 'air-tools',
-    name: 'AIR TOOLS/COMPRESSORS',
-    href: '/collections/air-tools-compressors',
-    subcategories: [
-      { name: 'Silent Air Compressors', href: '/collections/air-compressors' },
-      { name: 'Pneumatic Spray Guns', href: '/collections/air-spray-guns' },
-      { name: 'Tire Inflating Guns', href: '/collections/air-tire-inflating-guns' },
-      { name: 'Air Washing & Degreasing Guns', href: '/collections/air-washing-guns' },
+    id: 'shirts-overshirts',
+    name: 'Shirts',
+    href: '/collections/shirts-overshirts',
+    leadLabel: 'Discover Shirts & Overshirts',
+    groups: [
+      {
+        heading: 'Casual & Layering',
+        links: [
+          { name: 'Checked & Plaid Shirts', href: '/collections/checked-shirts' },
+          { name: 'Textured & Linen Shirts', href: '/collections/textured-shirts' },
+          { name: 'Summer Overshirts', href: '/collections/overshirts' },
+          { name: 'Resort & Print Shirts', href: '/collections/resort-shirts' },
+        ],
+      },
     ],
   },
   {
-    id: 'outdoor-tools',
-    name: 'OUTDOOR TOOLS',
-    href: '/collections/outdoor-tools',
-    badge: 'TRENDING',
-    subcategories: [
-      { name: 'Electric Air Blowers', href: '/collections/air-blowers' },
-      { name: 'High Pressure Washers', href: '/collections/pressure-washers' },
-      { name: 'Wet & Dry Industrial Vacuums', href: '/collections/vacuum-cleaners' },
+    id: 'jackets-outerwear',
+    name: 'Outerwear',
+    href: '/collections/jackets-outerwear',
+    leadLabel: 'Discover Outerwear',
+    groups: [
+      {
+        heading: 'Jackets & Wraps',
+        links: [
+          { name: 'Casual Jackets', href: '/collections/casual-jackets' },
+          { name: 'Kimonos & Wraps', href: '/collections/kimonos' },
+        ],
+      },
     ],
   },
   {
-    id: 'hand-tools',
-    name: 'HAND TOOLS',
-    href: '/collections/hand-tools',
-    subcategories: [
-      { name: 'Combination Spanners & Sockets', href: '/collections/wrenches' },
-      { name: 'Industrial Hammers & Sledges', href: '/collections/hammers' },
-      { name: 'Circlip & Combination Pliers', href: '/collections/pliers' },
-      { name: 'Bolt Cutters & Aviation Snips', href: '/collections/hand-cutting-tools' },
+    id: 'denim-trousers',
+    name: 'Jeans',
+    href: '/collections/denim-trousers',
+    leadLabel: 'Discover Jeans & Denim',
+    groups: [
+      {
+        heading: 'Jeans & Fits',
+        links: [
+          { name: 'All Jeans', href: '/collections/denim-trousers' },
+          { name: 'Straight & Relaxed Jeans', href: '/collections/denim-wear' },
+          { name: 'Jeans & Outfit Sets', href: '/collections/casual-sets' },
+        ],
+      },
     ],
   },
   {
-    id: 'safety',
-    name: 'SAFETY',
-    href: '/collections/safety',
-    subcategories: [
-      { name: 'Steel Toe Safety Shoes (ISI)', href: '/collections/safety-shoes' },
-      { name: 'Industrial Helmets & Bump Caps', href: '/collections/safety' },
-      { name: 'Heavy-Duty Cut Proof Gloves', href: '/collections/safety' },
-      { name: 'Full Body Safety Harnesses', href: '/collections/safety' },
+    id: 'formal-tailoring',
+    name: 'Formal',
+    href: '/collections/formal-tailoring',
+    leadLabel: 'Discover Formal & Tailoring',
+    groups: [
+      {
+        heading: 'Tailoring',
+        links: [
+          { name: 'Business & Dress Shirts', href: '/collections/business-shirts' },
+          { name: 'Smart Casual Sets', href: '/collections/smart-casual' },
+        ],
+      },
     ],
   },
 ];
 
 export default function CategoryNav() {
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const activeItem = NAV_ITEMS.find((item) => item.id === activeId && item.groups);
 
   return (
-    <nav className="relative bg-[#141414] text-white border-t border-[#262626] hidden md:block select-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-6 lg:gap-8 h-10 text-[12px] sm:text-[13px] font-bold tracking-wider">
-          {NAV_ITEMS.map((item) => {
-            const hasSub = item.subcategories && item.subcategories.length > 0;
-            const isOpen = activeDropdown === item.id;
-
-            return (
-              <div
-                key={item.id}
-                className="relative flex items-center h-full group"
-                onMouseEnter={() => setActiveDropdown(item.id)}
-                onMouseLeave={() => setActiveDropdown(null)}
+    <div
+      className="relative hidden lg:block"
+      onMouseLeave={() => setActiveId(null)}
+    >
+      <nav aria-label="Primary navigation" className="flex items-center gap-6 xl:gap-7">
+        {NAV_ITEMS.map((item) => {
+          const isActive = activeId === item.id;
+          return (
+            <div
+              key={item.id}
+              onMouseEnter={() => setActiveId(item.groups ? item.id : null)}
+            >
+              <Link
+                href={item.href}
+                onFocus={() => setActiveId(item.groups ? item.id : null)}
+                className={`text-[13px] tracking-[0.02em] py-2 transition-colors whitespace-nowrap ${
+                  isActive
+                    ? 'text-[#1a1a1a] underline underline-offset-4 decoration-1'
+                    : 'text-[#333333] hover:text-[#1a1a1a]'
+                }`}
               >
-                {/* Red TRENDING Badge directly on top of OUTDOOR TOOLS */}
-                {item.badge && (
-                  <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 bg-[#E50914] text-white text-[8px] font-black uppercase px-1.5 py-0.2 rounded tracking-widest shadow-xs pointer-events-none whitespace-nowrap animate-pulse">
-                    {item.badge}
-                  </span>
-                )}
+                {item.name}
+              </Link>
+            </div>
+          );
+        })}
+      </nav>
 
+      {/* Full-width Editorial Mega Panel */}
+      {activeItem && activeItem.groups && (
+        <div
+          className="fixed left-0 right-0 bg-[#f5f3ee] border-t border-b border-[#d9d5cc] z-50 transition-all duration-200 ease-out"
+          style={{ top: 'var(--header-bottom, 108px)' }}
+        >
+          <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-10">
+            <div className="grid grid-cols-12 gap-8">
+              <div className="col-span-3 pr-6 border-r border-[#d9d5cc]">
                 <Link
-                  href={item.href}
-                  className={`flex items-center gap-1 uppercase transition-colors py-1 ${
-                    isOpen ? 'text-[#E50914]' : 'text-gray-100 hover:text-[#E50914]'
-                  }`}
+                  href={activeItem.href}
+                  onClick={() => setActiveId(null)}
+                  className="font-editorial text-2xl text-[#1a1a1a] hover:underline underline-offset-4 decoration-1 block mb-2"
                 >
-                  <span>{item.name}</span>
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform duration-200 opacity-80 ${
-                      isOpen ? 'rotate-180 text-[#E50914]' : ''
-                    }`}
-                  />
+                  {activeItem.leadLabel || activeItem.name}
                 </Link>
-
-                {/* Subcategory Dropdown */}
-                {hasSub && isOpen && (
-                  <div className="absolute top-full left-0 mt-0 w-60 bg-white text-slate-900 border border-slate-200 rounded-b-lg shadow-xl py-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                    <div className="px-3 py-1.5 text-[10px] font-black text-slate-400 uppercase tracking-wider border-b border-slate-100">
-                      Popular {item.name}
-                    </div>
-                    {item.subcategories!.map((sub) => (
-                      <Link
-                        key={sub.name}
-                        href={sub.href}
-                        onClick={() => setActiveDropdown(null)}
-                        className="block px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-red-50 hover:text-[#E50914] transition"
-                      >
-                        {sub.name}
-                      </Link>
-                    ))}
-                    <div className="pt-1.5 px-3 border-t border-slate-100 mt-1">
-                      <Link
-                        href={item.href}
-                        onClick={() => setActiveDropdown(null)}
-                        className="text-[11px] font-bold text-[#E50914] hover:underline flex items-center justify-between"
-                      >
-                        <span>View All in {item.name}</span>
-                        <span>→</span>
-                      </Link>
-                    </div>
-                  </div>
-                )}
+                <p className="text-[13px] text-[#6a6a6a] leading-relaxed">
+                  Considered silhouettes crafted in breathable cotton, linen, and fine knitwear.
+                </p>
               </div>
-            );
-          })}
+
+              <div className="col-span-9 grid grid-cols-3 gap-8">
+                {activeItem.groups.map((group) => (
+                  <div key={group.heading}>
+                    <p className="text-[12px] text-[#6a6a6a] tracking-[0.02em] mb-3">
+                      {group.heading}
+                    </p>
+                    <ul className="space-y-2.5">
+                      {group.links.map((link) => (
+                        <li key={link.name}>
+                          <Link
+                            href={link.href}
+                            onClick={() => setActiveId(null)}
+                            className="text-[14px] text-[#333333] hover:text-[#1a1a1a] hover:underline underline-offset-[3px] decoration-1 transition-all"
+                          >
+                            {link.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </nav>
+      )}
+    </div>
   );
 }

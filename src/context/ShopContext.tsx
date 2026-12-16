@@ -18,11 +18,25 @@ export interface Toast {
   type: 'success' | 'info' | 'warning';
 }
 
+export interface CustomerRecord {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  company?: string;
+  gstin?: string;
+  city?: string;
+  lastLogin: string;
+  isOnline?: boolean;
+  status?: 'Active' | 'Blocked';
+}
+
 interface ShopContextType {
   // Products Management (Store + Admin)
   products: Product[];
   updateProductStock: (productId: string, newStock: number) => void;
   updateProductPrice: (productId: string, newPrice: number) => void;
+  updateProduct: (updatedProduct: Product) => void;
   addProduct: (product: Product) => void;
   deleteProduct: (productId: string) => void;
 
@@ -75,6 +89,12 @@ interface ShopContextType {
   addOrder: (order: Order) => void;
   updateOrderStatus: (orderId: string, status: Order['status'], trackingNumber?: string, carrier?: string) => void;
 
+  // Customers Directory (Store + Admin)
+  customers: CustomerRecord[];
+  addCustomer: (customer: Omit<CustomerRecord, 'id' | 'lastLogin'>) => void;
+  updateCustomer: (customer: CustomerRecord) => void;
+  deleteCustomer: (customerId: string) => void;
+
   // B2B RFQs
   bulkQuotes: BulkQuote[];
   addBulkQuote: (quote: BulkQuote) => void;
@@ -117,20 +137,20 @@ const INITIAL_ORDERS: Order[] = [
     status: 'Delivered',
     items: [
       {
-        id: 'prod-001',
-        name: 'Bosch GWS 600 Professional 100mm Angle Grinder (670W)',
-        price: 2449,
+        id: 'ft-ts-01',
+        name: 'Calvornis Jacquard Collar Embroidered Polo Shirt',
+        price: 1890,
         quantity: 2,
-        image: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=400&q=80',
-        sku: 'BOS-GWS-600',
+        image: '/clothing/tshirts/tshirt-10.jpg',
+        sku: 'FT-POL-101',
       },
       {
-        id: 'prod-043',
-        name: 'IndusPro Armored S3 ISI Certified Steel Toe Industrial Safety Shoes',
-        price: 1399,
+        id: 'ft-sh-03',
+        name: 'The Modern Summer Linen Overshirt',
+        price: 2790,
         quantity: 1,
-        image: 'https://images.unsplash.com/photo-1578873375969-d7037741e410?auto=format&fit=crop&w=400&q=80',
-        sku: 'IND-SS-TIGER',
+        image: '/clothing/menswear/menswear-14.jpg',
+        sku: 'FT-SH-203',
       },
     ],
     total: 6297,
@@ -153,12 +173,12 @@ const INITIAL_ORDERS: Order[] = [
     status: 'Dispatched',
     items: [
       {
-        id: 'prod-024',
-        name: 'ESAB HandyArc 200i IGBT Inverter ARC/MMA Welding Machine (200 Amp)',
-        price: 8490,
+        id: 'ft-jk-01',
+        name: 'Minimalist Espresso Brown Casual Jacket',
+        price: 4290,
         quantity: 1,
-        image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=400&q=80',
-        sku: 'ESAB-ARC-200',
+        image: '/clothing/menswear/menswear-12.jpg',
+        sku: 'FT-JK-301',
       },
     ],
     total: 8490,
@@ -181,20 +201,20 @@ const INITIAL_ORDERS: Order[] = [
     status: 'Processing',
     items: [
       {
-        id: 'prod-026',
-        name: 'IndusPro 2.5 HP 50-Litre Direct Drive Lubricated Air Compressor',
-        price: 11990,
+        id: 'ft-dn-01',
+        name: 'Summer Casual Linen & Denim Ensemble',
+        price: 3290,
         quantity: 1,
-        image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80',
-        sku: 'IND-AC-50L',
+        image: '/clothing/menswear/menswear-07.jpg',
+        sku: 'FT-DN-401',
       },
       {
-        id: 'prod-028',
-        name: 'IndusPro W-77 Suction Feed 2.0mm Industrial Paint Spray Gun',
-        price: 1450,
+        id: 'ft-ts-02',
+        name: 'Earth Brown Ribbed Knit Polo T-Shirt',
+        price: 1650,
         quantity: 2,
-        image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80',
-        sku: 'IND-SG-W77',
+        image: '/clothing/tshirts/tshirt-20.jpg',
+        sku: 'FT-POL-102',
       },
     ],
     total: 14890,
@@ -288,98 +308,164 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     company?: string;
     gstin?: string;
   } | null>({
-    name: 'Industrial Procurement Officer',
+    name: 'Vikas Sharma',
     email: 'procurement@machineworks.in',
     phone: '+91 98230 44120',
     company: 'Apex Precision Engineering Pvt Ltd',
     gstin: '27AABCA1234F1Z6',
   });
   const [orders, setOrders] = useState<Order[]>(INITIAL_ORDERS);
+  const [customers, setCustomers] = useState<CustomerRecord[]>([
+    {
+      id: 'cust-1',
+      name: 'Vikas Sharma',
+      email: 'procurement@machineworks.in',
+      phone: '+91 98230 44120',
+      company: 'Apex Precision Engineering Pvt Ltd',
+      gstin: '27AABCA1234F1Z6',
+      city: 'Pune',
+      lastLogin: 'Active now',
+      isOnline: true,
+    },
+    {
+      id: 'cust-2',
+      name: 'Ramesh K. Patil',
+      email: 'ramesh.patil@sanandfab.in',
+      phone: '+91 98230 44120',
+      city: 'Ahmedabad',
+      lastLogin: '15 Aug 2026',
+      isOnline: false,
+    },
+    {
+      id: 'cust-3',
+      name: 'Karthik Narayanan',
+      email: 'karthik@sipcotworks.in',
+      phone: '+91 94440 21980',
+      city: 'Chennai',
+      lastLogin: '02 Oct 2026',
+      isOnline: false,
+    },
+  ]);
   const [bulkQuotes, setBulkQuotes] = useState<BulkQuote[]>(INITIAL_BULK_QUOTES);
   const [contactQueries, setContactQueries] = useState<ContactQuery[]>(INITIAL_QUERIES);
-  const isMountedRef = useRef(false);
+  const [hasHydrated, setHasHydrated] = useState(false);
 
-  // Load state from localStorage on mount
+  // Load state from localStorage on mount (before enabling save effects)
   useEffect(() => {
-    isMountedRef.current = true;
-    const timer = setTimeout(() => {
+    try {
+      const storedProducts = localStorage.getItem('faishontrend_products_v1');
+      if (storedProducts) setProducts(JSON.parse(storedProducts));
+
+      const storedCart = localStorage.getItem('induspro_cart');
+      if (storedCart) setCart(JSON.parse(storedCart));
+
+      const storedWishlist = localStorage.getItem('induspro_wishlist');
+      if (storedWishlist) setWishlist(JSON.parse(storedWishlist));
+
+      const storedRecent = localStorage.getItem('induspro_recent');
+      if (storedRecent) setRecentlyViewed(JSON.parse(storedRecent));
+
+      const storedOrders = localStorage.getItem('faishontrend_orders_v1');
+      if (storedOrders) setOrders(JSON.parse(storedOrders));
+
+      const storedUser = localStorage.getItem('faishontrend_user_v1');
+      if (storedUser) setUser(JSON.parse(storedUser));
+
+      const storedCustomers = localStorage.getItem('faishontrend_customers_v1');
+      if (storedCustomers) setCustomers(JSON.parse(storedCustomers));
+
+      const storedQuotes = localStorage.getItem('induspro_bulk_quotes');
+      if (storedQuotes) setBulkQuotes(JSON.parse(storedQuotes));
+
+      const storedQueries = localStorage.getItem('induspro_contact_queries');
+      if (storedQueries) setContactQueries(JSON.parse(storedQueries));
+    } catch {
+      // LocalStorage access fallback
+    } finally {
+      setHasHydrated(true);
+    }
+
+    // Cross-tab live sync (if Admin is open in another tab)
+    const handleStorage = (e: StorageEvent) => {
       try {
-        const storedProducts = localStorage.getItem('induspro_products');
-        if (storedProducts) setProducts(JSON.parse(storedProducts));
-
-        const storedCart = localStorage.getItem('induspro_cart');
-        if (storedCart) setCart(JSON.parse(storedCart));
-
-        const storedWishlist = localStorage.getItem('induspro_wishlist');
-        if (storedWishlist) setWishlist(JSON.parse(storedWishlist));
-
-        const storedRecent = localStorage.getItem('induspro_recent');
-        if (storedRecent) setRecentlyViewed(JSON.parse(storedRecent));
-
-        const storedOrders = localStorage.getItem('induspro_orders');
-        if (storedOrders) setOrders(JSON.parse(storedOrders));
-
-        const storedQuotes = localStorage.getItem('induspro_bulk_quotes');
-        if (storedQuotes) setBulkQuotes(JSON.parse(storedQuotes));
-
-        const storedQueries = localStorage.getItem('induspro_contact_queries');
-        if (storedQueries) setContactQueries(JSON.parse(storedQueries));
-      } catch {
-        // LocalStorage access fallback
-      }
-    }, 0);
-    return () => clearTimeout(timer);
+        if (e.key === 'faishontrend_products_v1' && e.newValue) {
+          setProducts(JSON.parse(e.newValue));
+        } else if (e.key === 'faishontrend_orders_v1' && e.newValue) {
+          setOrders(JSON.parse(e.newValue));
+        } else if (e.key === 'faishontrend_customers_v1' && e.newValue) {
+          setCustomers(JSON.parse(e.newValue));
+        } else if (e.key === 'faishontrend_user_v1' && e.newValue) {
+          setUser(JSON.parse(e.newValue));
+        }
+      } catch {}
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
-  // Save changes to localStorage
+  // Save changes to localStorage only after hydration
   useEffect(() => {
-    if (!isMountedRef.current) return;
+    if (!hasHydrated) return;
     try {
-      localStorage.setItem('induspro_products', JSON.stringify(products));
+      localStorage.setItem('faishontrend_products_v1', JSON.stringify(products));
     } catch {}
-  }, [products]);
+  }, [products, hasHydrated]);
 
   useEffect(() => {
-    if (!isMountedRef.current) return;
+    if (!hasHydrated) return;
     try {
       localStorage.setItem('induspro_cart', JSON.stringify(cart));
     } catch {}
-  }, [cart]);
+  }, [cart, hasHydrated]);
 
   useEffect(() => {
-    if (!isMountedRef.current) return;
+    if (!hasHydrated) return;
     try {
       localStorage.setItem('induspro_wishlist', JSON.stringify(wishlist));
     } catch {}
-  }, [wishlist]);
+  }, [wishlist, hasHydrated]);
 
   useEffect(() => {
-    if (!isMountedRef.current) return;
+    if (!hasHydrated) return;
     try {
       localStorage.setItem('induspro_recent', JSON.stringify(recentlyViewed));
     } catch {}
-  }, [recentlyViewed]);
+  }, [recentlyViewed, hasHydrated]);
 
   useEffect(() => {
-    if (!isMountedRef.current) return;
+    if (!hasHydrated) return;
     try {
-      localStorage.setItem('induspro_orders', JSON.stringify(orders));
+      localStorage.setItem('faishontrend_orders_v1', JSON.stringify(orders));
     } catch {}
-  }, [orders]);
+  }, [orders, hasHydrated]);
 
   useEffect(() => {
-    if (!isMountedRef.current) return;
+    if (!hasHydrated) return;
+    try {
+      localStorage.setItem('faishontrend_user_v1', JSON.stringify(user));
+    } catch {}
+  }, [user, hasHydrated]);
+
+  useEffect(() => {
+    if (!hasHydrated) return;
+    try {
+      localStorage.setItem('faishontrend_customers_v1', JSON.stringify(customers));
+    } catch {}
+  }, [customers, hasHydrated]);
+
+  useEffect(() => {
+    if (!hasHydrated) return;
     try {
       localStorage.setItem('induspro_bulk_quotes', JSON.stringify(bulkQuotes));
     } catch {}
-  }, [bulkQuotes]);
+  }, [bulkQuotes, hasHydrated]);
 
   useEffect(() => {
-    if (!isMountedRef.current) return;
+    if (!hasHydrated) return;
     try {
       localStorage.setItem('induspro_contact_queries', JSON.stringify(contactQueries));
     } catch {}
-  }, [contactQueries]);
+  }, [contactQueries, hasHydrated]);
 
   const addToast = (message: string, type: 'success' | 'info' | 'warning' = 'success') => {
     const id = Math.random().toString(36).substring(2, 9);
@@ -406,6 +492,13 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       prev.map((p) => (p.id === productId ? { ...p, price: Math.max(1, newPrice) } : p))
     );
     addToast('Product price updated', 'success');
+  };
+
+  const updateProduct = (updatedProduct: Product) => {
+    setProducts((prev) =>
+      prev.map((p) => (p.id === updatedProduct.id ? updatedProduct : p))
+    );
+    addToast(`Updated "${updatedProduct.name}"`, 'success');
   };
 
   const addProduct = (newProduct: Product) => {
@@ -504,6 +597,27 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
   const login = (userData: { name: string; email: string; phone: string; company?: string; gstin?: string }) => {
     setUser(userData);
+    setCustomers((prev) => {
+      const existing = prev.find(
+        (c) => c.email.toLowerCase() === userData.email.toLowerCase()
+      );
+      if (existing) {
+        return prev.map((c) =>
+          c.email.toLowerCase() === userData.email.toLowerCase()
+            ? { ...c, ...userData, lastLogin: 'Just now', isOnline: true }
+            : c
+        );
+      }
+      return [
+        {
+          id: 'cust-' + Date.now(),
+          ...userData,
+          lastLogin: 'Just now',
+          isOnline: true,
+        },
+        ...prev,
+      ];
+    });
     addToast(`Welcome back, ${userData.name}!`, 'success');
   };
 
@@ -515,6 +629,48 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   // Orders Admin Operations
   const addOrder = (order: Order) => {
     setOrders((prev) => [order, ...prev]);
+    // Also register/update customer from checkout shipping info
+    setCustomers((prev) => {
+      const matchEmail = user?.email || `${order.shippingAddress.phone}@customer.faishontrend.in`;
+      const existing = prev.find(
+        (c) =>
+          c.phone === order.shippingAddress.phone ||
+          c.email.toLowerCase() === matchEmail.toLowerCase()
+      );
+      if (existing) {
+        return prev.map((c) =>
+          c.id === existing.id
+            ? {
+                ...c,
+                name: order.shippingAddress.name || c.name,
+                city: order.shippingAddress.city || c.city,
+                lastLogin: `Ordered ${order.date}`,
+              }
+            : c
+        );
+      }
+      return [
+        {
+          id: 'cust-' + Date.now(),
+          name: order.shippingAddress.name,
+          email: matchEmail,
+          phone: order.shippingAddress.phone,
+          gstin: order.shippingAddress.gstin,
+          city: order.shippingAddress.city,
+          lastLogin: `Ordered ${order.date}`,
+          isOnline: true,
+        },
+        ...prev,
+      ];
+    });
+    // Decrement stock for ordered items
+    setProducts((prev) =>
+      prev.map((p) => {
+        const ordered = order.items.find((i) => i.id === p.id || i.sku === p.sku);
+        if (!ordered) return p;
+        return { ...p, stock: Math.max(0, p.stock - ordered.quantity) };
+      })
+    );
     clearCart();
   };
 
@@ -537,6 +693,30 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       )
     );
     addToast(`Order ${orderId} updated to status "${status}"`, 'success');
+  };
+
+  // Customers Admin Operations
+  const addCustomer = (customerData: Omit<CustomerRecord, 'id' | 'lastLogin'>) => {
+    const newCustomer: CustomerRecord = {
+      id: 'cust-' + Date.now(),
+      ...customerData,
+      lastLogin: 'Added by Admin',
+      status: customerData.status || 'Active',
+    };
+    setCustomers((prev) => [newCustomer, ...prev]);
+    addToast(`Client "${customerData.name}" added`, 'success');
+  };
+
+  const updateCustomer = (updated: CustomerRecord) => {
+    setCustomers((prev) =>
+      prev.map((c) => (c.id === updated.id ? updated : c))
+    );
+    addToast(`Client "${updated.name}" updated`, 'success');
+  };
+
+  const deleteCustomer = (customerId: string) => {
+    setCustomers((prev) => prev.filter((c) => c.id !== customerId));
+    addToast('Client removed', 'info');
   };
 
   // B2B Quotes Admin Operations
@@ -606,6 +786,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         products,
         updateProductStock,
         updateProductPrice,
+        updateProduct,
         addProduct,
         deleteProduct,
         cart,
@@ -640,6 +821,10 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         orders,
         addOrder,
         updateOrderStatus,
+        customers,
+        addCustomer,
+        updateCustomer,
+        deleteCustomer,
         bulkQuotes,
         addBulkQuote,
         updateQuoteStatus,

@@ -97,9 +97,6 @@ export default function ContactPage() {
             <div>
               <h3 className="text-sm font-bold text-slate-900">Corporate Headquarters</h3>
               <p className="text-xs text-slate-500 mt-0.5">Chakan MIDC Phase II, Pune, MH</p>
-              <Link href="/stores" className="text-xs font-bold text-amber-600 hover:underline mt-1 block">
-                View All 5 Warehouses →
-              </Link>
             </div>
           </div>
         </div>
@@ -239,9 +236,14 @@ export default function ContactPage() {
                     <p className="text-slate-500">{st.address}</p>
                     <div className="flex items-center justify-between pt-1">
                       <span className="font-mono text-slate-700">{st.phone}</span>
-                      <Link href={`/stores?id=${st.id}`} className="text-amber-600 hover:underline font-bold">
+                      <a
+                        href={`https://maps.google.com/?q=${encodeURIComponent(st.mapQuery)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-amber-600 hover:underline font-bold"
+                      >
                         Directions →
-                      </Link>
+                      </a>
                     </div>
                   </div>
                 ))}

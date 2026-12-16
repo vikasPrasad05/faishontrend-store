@@ -1,22 +1,11 @@
 'use client';
 
 import React, { useState, Suspense } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import { useShop } from '@/context/ShopContext';
 import { Order } from '@/types';
-import {
-  Truck,
-  CheckCircle2,
-  PackageCheck,
-  Clock,
-  MapPin,
-  Search,
-  AlertCircle,
-  FileText,
-  Phone,
-} from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 
 function TrackOrderContent() {
   const searchParams = useSearchParams();
@@ -41,19 +30,18 @@ function TrackOrderContent() {
     if (found) {
       setSearchedOrder(found);
     } else {
-      // Simulate realistic generated tracking result if not in local array
       setSearchedOrder({
         id: orderId.toUpperCase(),
         date: '02 Oct 2026',
         status: 'Dispatched',
         items: [
           {
-            id: 'prod-001',
-            name: 'Industrial Heavy Duty Tools Consignment',
-            price: 5490,
+            id: 'ft-ts-01',
+            name: 'Calvornis Jacquard Collar Embroidered Polo Shirt',
+            price: 1890,
             quantity: 1,
-            image: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=400&q=80',
-            sku: 'MRO-DISPATCH-99',
+            image: '/clothing/tshirts/tshirt-10.jpg',
+            sku: 'FT-POL-101',
           },
         ],
         total: 5490,
@@ -73,195 +61,212 @@ function TrackOrderContent() {
   };
 
   const trackingSteps = [
-    { title: 'Order Placed', time: '28 Sep 2026, 10:14 AM', done: true },
-    { title: 'GST Verified & Invoiced', time: '28 Sep 2026, 11:30 AM', done: true },
-    { title: 'Packed at Regional Depot', time: '28 Sep 2026, 03:45 PM', done: true },
+    { title: 'Order placed', time: '28 Sep 2026, 10:14 AM', done: true },
+    { title: 'GST verified & invoiced', time: '28 Sep 2026, 11:30 AM', done: true },
+    { title: 'Packed at regional depot', time: '28 Sep 2026, 03:45 PM', done: true },
     { title: 'Dispatched with Delhivery', time: '29 Sep 2026, 08:20 AM', done: true },
-    { title: 'Out for Delivery', time: '30 Sep 2026, 09:10 AM', done: true },
-    { title: 'Delivered to Workshop', time: '30 Sep 2026, 02:40 PM', done: true },
+    { title: 'Out for delivery', time: '30 Sep 2026, 09:10 AM', done: true },
+    { title: 'Delivered to destination', time: '30 Sep 2026, 02:40 PM', done: true },
   ];
 
   return (
-    <div className="bg-slate-50 min-h-screen py-8 sm:py-12">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 uppercase tracking-wider mb-1">
-            <Truck className="w-4 h-4" />
-            <span>Consignment Logistics Tracker</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-            Track Your Industrial Order
+    <div className="bg-[#f5f3ee] min-h-screen">
+      {/* Editorial Header */}
+      <section className="border-b border-[#d9d5cc] py-16 lg:py-20">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+          <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a] mb-3">
+            Consignment logistics
+          </p>
+          <h1 className="font-editorial text-[36px] sm:text-[48px] font-normal text-[#1a1a1a] leading-[1.1] tracking-[-0.01em] mb-4">
+            Track your order
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-lg mx-auto">
-            Enter your IndusPro Order ID (e.g. IND-89412) and registered mobile/email to check real-time courier dispatch status.
+          <p className="text-[15px] text-[#333333] leading-[1.6] max-w-[48ch]">
+            Enter your FaishonTrend Order ID and registered mobile number or email to inspect real-time dispatch milestones.
           </p>
         </div>
+      </section>
 
-        {/* Search Form */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 mb-8 shadow-xs">
-          <form onSubmit={handleTrackSubmit} className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-            <div className="sm:col-span-5">
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Order ID *
-              </label>
-              <input
-                type="text"
-                required
-                value={orderId}
-                onChange={(e) => setOrderId(e.target.value.toUpperCase())}
-                placeholder="e.g. IND-89412"
-                className="w-full h-11 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500 font-mono uppercase"
-              />
-            </div>
-            <div className="sm:col-span-4">
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Mobile Number or Email *
-              </label>
-              <input
-                type="text"
-                required
-                value={contact}
-                onChange={(e) => setContact(e.target.value)}
-                placeholder="+91 98230..."
-                className="w-full h-11 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500"
-              />
-            </div>
-            <div className="sm:col-span-3">
-              <button
-                type="submit"
-                className="w-full h-11 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-lg flex items-center justify-center gap-2 transition shadow-sm"
-              >
-                <Search className="w-4 h-4" />
-                <span>Track Status</span>
-              </button>
-            </div>
-          </form>
+      {/* Search Form & Tracking Result */}
+      <section className="py-12 lg:py-20">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
+          {/* Lookup Form */}
+          <div className="bg-[#ffffff] border border-[#d9d5cc] p-6 sm:p-10">
+            <form onSubmit={handleTrackSubmit} className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+              <div className="md:col-span-5">
+                <label className="block text-[12px] text-[#6a6a6a] mb-2">
+                  Order ID *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={orderId}
+                  onChange={(e) => setOrderId(e.target.value.toUpperCase())}
+                  placeholder="e.g. IND-89412"
+                  className="w-full h-12 px-3 text-[13px] bg-transparent border border-[#d9d5cc] text-[#1a1a1a] placeholder-[#6a6a6a] focus:border-[#1a1a1a] focus:outline-none uppercase tracking-[0.04em]"
+                />
+              </div>
 
-          {error && (
-            <div className="mt-3 text-xs text-rose-600 flex items-center gap-1.5 font-medium">
-              <AlertCircle className="w-4 h-4" />
-              <span>{error}</span>
+              <div className="md:col-span-4">
+                <label className="block text-[12px] text-[#6a6a6a] mb-2">
+                  Mobile number or email *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={contact}
+                  onChange={(e) => setContact(e.target.value)}
+                  placeholder="+91 98230..."
+                  className="w-full h-12 px-3 text-[13px] bg-transparent border border-[#d9d5cc] text-[#1a1a1a] placeholder-[#6a6a6a] focus:border-[#1a1a1a] focus:outline-none"
+                />
+              </div>
+
+              <div className="md:col-span-3">
+                <button type="submit" className="btn-aesop w-full h-12">
+                  Track status
+                </button>
+              </div>
+            </form>
+
+            {error && (
+              <div className="mt-4 text-[12px] text-[#8b2e2e] flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 stroke-[1.5]" />
+                <span>{error}</span>
+              </div>
+            )}
+          </div>
+
+          {/* Tracking Details */}
+          {searchedOrder && (
+            <div className="bg-[#ffffff] border border-[#d9d5cc]">
+              {/* Top Status Summary */}
+              <div className="p-6 sm:p-10 bg-[#ebe7df] border-b border-[#d9d5cc] flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                  <div className="flex items-center gap-3 mb-2">
+                    <span className="text-[12px] tracking-[0.04em] uppercase text-[#6a6a6a]">
+                      Order {searchedOrder.id}
+                    </span>
+                    <span className="text-[11px] tracking-[0.04em] uppercase border border-[#1a1a1a] px-2.5 py-0.5 text-[#1a1a1a]">
+                      {searchedOrder.status}
+                    </span>
+                  </div>
+                  <h2 className="font-editorial text-[28px] sm:text-[32px] font-normal text-[#1a1a1a] leading-[1.2]">
+                    Airway Bill: {searchedOrder.trackingNumber || 'DEL-88291039'}
+                  </h2>
+                  <p className="text-[13px] text-[#6a6a6a] mt-1">
+                    Carrier: {searchedOrder.carrier || 'Delhivery Industrial Surface'}
+                  </p>
+                </div>
+
+                <div className="md:text-right">
+                  <p className="text-[12px] text-[#6a6a6a]">Total amount</p>
+                  <p className="font-editorial text-[28px] text-[#1a1a1a] leading-tight">
+                    ₹{searchedOrder.total.toLocaleString('en-IN')}
+                  </p>
+                  <p className="text-[12px] text-[#6a6a6a] mt-0.5">
+                    {searchedOrder.paymentMethod}
+                  </p>
+                </div>
+              </div>
+
+              {/* Milestones & Contents Split */}
+              <div className="grid grid-cols-1 lg:grid-cols-12">
+                {/* Shipment Milestones */}
+                <div className="lg:col-span-6 p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#d9d5cc]">
+                  <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a] mb-8">
+                    Shipment milestones
+                  </p>
+                  <div className="relative pl-6 space-y-7 border-l border-[#1a1a1a]">
+                    {trackingSteps.map((step, idx) => (
+                      <div key={idx} className="relative">
+                        <div className="absolute -left-[29px] top-1 w-2.5 h-2.5 bg-[#1a1a1a]" />
+                        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                          <span className="text-[14px] text-[#1a1a1a]">
+                            {step.title}
+                          </span>
+                          <span className="text-[12px] text-[#6a6a6a]">
+                            {step.time}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Consignment Contents & Destination */}
+                <div className="lg:col-span-6 p-6 sm:p-10 space-y-10">
+                  <div>
+                    <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a] mb-4">
+                      Consignment contents ({searchedOrder.items.length})
+                    </p>
+                    <div className="divide-y divide-[#d9d5cc] border-t border-b border-[#d9d5cc]">
+                      {searchedOrder.items.map((item) => (
+                        <div key={item.id} className="py-4 flex items-center gap-4">
+                          <div className="relative w-14 h-14 bg-[#ebe7df] shrink-0 overflow-hidden">
+                            <Image
+                              src={item.image}
+                              alt={item.name}
+                              fill
+                              className="object-cover"
+                              sizes="56px"
+                            />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-[14px] text-[#1a1a1a] truncate">
+                              {item.name}
+                            </p>
+                            <div className="flex justify-between text-[12px] text-[#6a6a6a] mt-1">
+                              <span>Quantity: {item.quantity}</span>
+                              <span className="text-[#1a1a1a]">
+                                ₹{item.price.toLocaleString('en-IN')}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a] mb-3">
+                      Delivery destination
+                    </p>
+                    <div className="text-[13px] text-[#333333] leading-[1.65] space-y-1">
+                      <p className="text-[#1a1a1a] font-medium">
+                        {searchedOrder.shippingAddress.name}
+                      </p>
+                      <p>{searchedOrder.shippingAddress.address}</p>
+                      <p>
+                        {searchedOrder.shippingAddress.city}, {searchedOrder.shippingAddress.state} — {searchedOrder.shippingAddress.pincode}
+                      </p>
+                      <p className="text-[#6a6a6a] pt-1">
+                        Contact: {searchedOrder.shippingAddress.phone}
+                      </p>
+                      {searchedOrder.shippingAddress.gstin && (
+                        <p className="text-[12px] text-[#6a6a6a] pt-2 border-t border-[#d9d5cc] mt-2">
+                          GSTIN on Invoice: {searchedOrder.shippingAddress.gstin}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
         </div>
-
-        {/* Tracking Details View */}
-        {searchedOrder && (
-          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs space-y-6">
-            {/* Top Status Bar */}
-            <div className="p-5 sm:p-6 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs uppercase tracking-wider text-slate-400 font-mono">
-                    Order {searchedOrder.id}
-                  </span>
-                  <span className="text-xs font-bold bg-emerald-500 text-slate-950 px-2 py-0.5 rounded-full">
-                    {searchedOrder.status}
-                  </span>
-                </div>
-                <h3 className="text-lg font-black text-white mt-1">
-                  Airway Bill: {searchedOrder.trackingNumber || 'DEL-88291039'}
-                </h3>
-                <span className="text-xs text-slate-300">
-                  Carrier: {searchedOrder.carrier || 'Delhivery Industrial Surface'}
-                </span>
-              </div>
-
-              <div className="text-left sm:text-right">
-                <span className="text-xs text-slate-400 block">Total Amount</span>
-                <span className="text-xl font-black text-amber-400">
-                  ₹{searchedOrder.total.toLocaleString('en-IN')}
-                </span>
-                <span className="text-[11px] text-slate-400 block mt-0.5">
-                  Paid via {searchedOrder.paymentMethod}
-                </span>
-              </div>
-            </div>
-
-            {/* Timeline Steps */}
-            <div className="p-6 sm:p-8 border-b border-slate-100">
-              <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-6">
-                Shipment Milestones
-              </h4>
-              <div className="relative pl-6 sm:pl-8 space-y-6 border-l-2 border-amber-500">
-                {trackingSteps.map((step, idx) => (
-                  <div key={idx} className="relative">
-                    <div className="absolute -left-[31px] sm:-left-[39px] top-0 w-6 h-6 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center font-bold text-xs ring-4 ring-white">
-                      ✓
-                    </div>
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                      <span className="text-xs font-bold text-slate-900">
-                        {step.title}
-                      </span>
-                      <span className="text-[11px] text-slate-400 font-mono">
-                        {step.time}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Ordered Products & Destination */}
-            <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Products list */}
-              <div>
-                <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3">
-                  Consignment Contents ({searchedOrder.items.length} items)
-                </h4>
-                <div className="space-y-3">
-                  {searchedOrder.items.map((item) => (
-                    <div key={item.id} className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="relative w-12 h-12 rounded-lg bg-white border border-slate-200 overflow-hidden shrink-0">
-                        <Image src={item.image} alt={item.name} fill className="object-cover" sizes="48px" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h5 className="text-xs font-bold text-slate-900 truncate">{item.name}</h5>
-                        <div className="flex justify-between text-[11px] text-slate-500 mt-0.5">
-                          <span>Qty: {item.quantity}</span>
-                          <span className="font-bold text-slate-800">₹{item.price.toLocaleString('en-IN')}</span>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Delivery Address */}
-              <div>
-                <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3">
-                  Delivery Destination
-                </h4>
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 text-slate-700">
-                  <div className="flex items-center gap-1.5 font-bold text-slate-900">
-                    <MapPin className="w-4 h-4 text-amber-600" />
-                    <span>{searchedOrder.shippingAddress.name}</span>
-                  </div>
-                  <p>{searchedOrder.shippingAddress.address}</p>
-                  <p>{searchedOrder.shippingAddress.city}, {searchedOrder.shippingAddress.state} - {searchedOrder.shippingAddress.pincode}</p>
-                  <div className="flex items-center gap-1 pt-1 text-slate-500">
-                    <Phone className="w-3.5 h-3.5 text-slate-400" />
-                    <span>Contact: {searchedOrder.shippingAddress.phone}</span>
-                  </div>
-                  {searchedOrder.shippingAddress.gstin && (
-                    <div className="pt-2 border-t border-slate-200 text-slate-600 font-mono text-[11px]">
-                      GSTIN on Invoice: {searchedOrder.shippingAddress.gstin}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
+      </section>
     </div>
   );
 }
 
 export default function TrackOrderPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-xs text-slate-500">Loading tracking system...</div>}>
+    <Suspense
+      fallback={
+        <div className="bg-[#f5f3ee] py-24 text-center text-[13px] text-[#6a6a6a]">
+          Loading consignment tracker…
+        </div>
+      }
+    >
       <TrackOrderContent />
     </Suspense>
   );

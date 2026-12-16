@@ -4,32 +4,32 @@ import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { X, ArrowRight, Package, Sparkles } from 'lucide-react';
-import { PRODUCTS } from '@/data/products';
+import { X, Search } from 'lucide-react';
+import { useShop } from '@/context/ShopContext';
 import { CATEGORIES } from '@/data/categories';
 import { Product } from '@/types';
 
 export default function SearchBar() {
   const router = useRouter();
+  const { products } = useShop();
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const popularKeywords = [
-    'Angle Grinder',
-    'Rotary Hammer',
-    'Air Compressor',
-    'Safety Shoes',
-    'Welding Machine',
-    'Impact Wrench',
-    'Blowers',
+    'Polo Shirt',
+    'Checked Shirt',
+    'Jeans',
+    'Overshirt',
+    'Jacket',
+    'Formal Shirt',
   ];
 
   const trimmed = query.trim().toLowerCase();
 
   const filteredProducts = useMemo<Product[]>(() => {
     if (trimmed.length < 2) return [];
-    return PRODUCTS.filter((p) => {
+    return products.filter((p) => {
       return (
         p.name.toLowerCase().includes(trimmed) ||
         p.sku.toLowerCase().includes(trimmed) ||
@@ -39,7 +39,7 @@ export default function SearchBar() {
         p.tags.some((t) => t.toLowerCase().includes(trimmed))
       );
     }).slice(0, 5);
-  }, [trimmed]);
+  }, [trimmed, products]);
 
   const matchedCategories = useMemo<{ name: string; slug: string; parent?: string }[]>(() => {
     if (trimmed.length < 2) return [];
@@ -63,8 +63,17 @@ export default function SearchBar() {
         setIsOpen(false);
       }
     }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    }
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -75,9 +84,10 @@ export default function SearchBar() {
   };
 
   return (
-    <div ref={containerRef} className="relative w-full max-w-2xl">
+    <div ref={containerRef} className="relative w-full max-w-xs lg:max-w-sm">
       <form onSubmit={handleSearchSubmit} className="relative flex items-center">
-        <div className="relative flex items-center w-full bg-white rounded-md overflow-hidden shadow-sm">
+        <div className="relative flex items-center w-full border-b border-[#d9d5cc] focus-within:border-[#1a1a1a] transition-colors">
+          <Search className="w-3.5 h-3.5 text-[#6a6a6a] shrink-0 mr-2 stroke-[1.5]" />
           <input
             type="text"
             value={query}
@@ -86,153 +96,132 @@ export default function SearchBar() {
               setIsOpen(true);
             }}
             onFocus={() => setIsOpen(true)}
-            placeholder="Search for products"
-            className="w-full h-10 sm:h-11 pl-4 pr-10 text-sm bg-white text-slate-800 placeholder-slate-400 focus:outline-none"
+            placeholder="Search…"
+            aria-label="Search products"
+            className="w-full h-9 text-[13px] bg-transparent text-[#1a1a1a] placeholder-[#6a6a6a] focus:outline-none focus-visible:outline-none"
           />
 
           {query && (
             <button
               type="button"
-              onClick={() => {
-                setQuery('');
-              }}
-              className="p-1 text-slate-400 hover:text-slate-600 mr-2 rounded"
-              aria-label="Clear query"
+              onClick={() => setQuery('')}
+              className="p-1 text-[#6a6a6a] hover:text-[#1a1a1a] transition-colors cursor-pointer"
+              aria-label="Clear search"
             >
-              <X className="w-4 h-4" />
+              <X className="w-3.5 h-3.5 stroke-[1.5]" />
             </button>
           )}
-
-          {/* Red Search Button with Text "Search" */}
-          <button
-            type="submit"
-            className="h-8 sm:h-9 mr-1 px-5 sm:px-6 bg-[#E50914] hover:bg-[#CC0812] text-white font-bold text-xs sm:text-sm rounded transition shrink-0 flex items-center justify-center cursor-pointer shadow-xs"
-            aria-label="Search"
-          >
-            Search
-          </button>
         </div>
       </form>
 
-      {/* Live Dropdown */}
+      {/* Search Overlay Dropdown */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-lg shadow-2xl z-50 overflow-hidden divide-y divide-slate-100 animate-in fade-in slide-in-from-top-1 duration-150">
-          {query.trim().length >= 2 ? (
+        <div
+          aria-live="polite"
+          className="absolute right-0 top-full mt-2 w-[360px] sm:w-[440px] bg-[#ffffff] border border-[#d9d5cc] z-50 p-6"
+        >
+          {trimmed.length < 2 ? (
             <div>
-              {/* Category suggestions */}
+              <p className="text-[12px] text-[#6a6a6a] tracking-[0.04em] mb-4">
+                I&apos;m looking for…
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {popularKeywords.map((kw) => (
+                  <button
+                    key={kw}
+                    type="button"
+                    onClick={() => {
+                      setQuery(kw);
+                      setIsOpen(false);
+                      router.push(`/search?q=${encodeURIComponent(kw)}`);
+                    }}
+                    className="text-[13px] text-[#333333] border border-[#d9d5cc] px-3 py-1.5 hover:border-[#1a1a1a] hover:text-[#1a1a1a] transition-colors cursor-pointer"
+                  >
+                    {kw}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-5">
               {matchedCategories.length > 0 && (
-                <div className="p-3 bg-slate-50/70">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.06em] text-[#6a6a6a] mb-2">
                     Categories
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {matchedCategories.map((cat) => (
+                  </p>
+                  <div className="space-y-1.5">
+                    {matchedCategories.map((c) => (
                       <Link
-                        key={cat.slug}
-                        href={`/collections/${cat.slug}`}
+                        key={c.slug}
+                        href={`/collections/${c.slug}`}
                         onClick={() => setIsOpen(false)}
-                        className="text-xs font-medium bg-white hover:bg-red-50 text-slate-800 hover:text-red-600 px-3 py-1.5 rounded border border-slate-200 hover:border-red-200 flex items-center gap-1 transition"
+                        className="block text-[13px] text-[#1a1a1a] hover:underline underline-offset-4"
                       >
-                        <span>{cat.name}</span>
-                        {cat.parent && <span className="text-slate-400">in {cat.parent}</span>}
+                        {c.name}
+                        {c.parent && (
+                          <span className="text-[#6a6a6a] ml-1.5">in {c.parent}</span>
+                        )}
                       </Link>
                     ))}
                   </div>
                 </div>
               )}
 
-              {/* Product suggestions */}
-              {filteredProducts.length > 0 ? (
-                <div className="p-2">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 px-2 py-1.5">
-                    Matching Products ({filteredProducts.length})
-                  </div>
-                  <div className="space-y-1">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.06em] text-[#6a6a6a] mb-3">
+                  Garments
+                </p>
+                {filteredProducts.length > 0 ? (
+                  <div className="divide-y divide-[#d9d5cc]">
                     {filteredProducts.map((p) => (
                       <Link
                         key={p.id}
                         href={`/product/${p.slug}`}
                         onClick={() => setIsOpen(false)}
-                        className="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 group transition"
+                        className="flex items-center gap-3.5 py-2.5 group"
                       >
-                        <div className="relative w-12 h-12 bg-slate-100 rounded border border-slate-200 overflow-hidden shrink-0">
+                        <div className="relative w-11 h-11 bg-[#ebe7df] shrink-0 overflow-hidden">
                           <Image
                             src={p.images[0]}
                             alt={p.name}
                             fill
-                            className="object-cover group-hover:scale-105 transition"
-                            sizes="48px"
+                            className="object-cover"
+                            sizes="44px"
                           />
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="text-[11px] font-mono text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
-                              {p.sku}
-                            </span>
-                            <span className="text-xs text-red-600 font-medium">
-                              {p.brand}
-                            </span>
-                          </div>
-                          <p className="text-xs font-semibold text-slate-900 truncate group-hover:text-red-600 transition">
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[13px] text-[#1a1a1a] truncate group-hover:underline underline-offset-4">
                             {p.name}
                           </p>
-                          <div className="flex items-center gap-2 text-xs">
-                            <span className="font-bold text-slate-900">
-                              ₹{p.price.toLocaleString('en-IN')}
-                            </span>
-                            {p.compareAtPrice && (
-                              <span className="text-slate-400 line-through text-[11px]">
-                                ₹{p.compareAtPrice.toLocaleString('en-IN')}
-                              </span>
-                            )}
-                          </div>
+                          <p className="text-[12px] text-[#6a6a6a]">
+                            {p.brand} · ₹{p.price.toLocaleString('en-IN')}
+                          </p>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-red-500 group-hover:translate-x-0.5 transition shrink-0" />
                       </Link>
                     ))}
                   </div>
-                </div>
-              ) : matchedCategories.length === 0 ? (
-                <div className="p-6 text-center text-slate-500">
-                  <Package className="w-8 h-8 text-slate-300 mx-auto mb-2" />
-                  <p className="text-sm font-medium text-slate-700">No products matching &ldquo;{query}&rdquo;</p>
-                  <p className="text-xs text-slate-400 mt-1">Try checking your spelling or searching by category like &ldquo;Grinders&rdquo; or &ldquo;Safety Shoes&rdquo;</p>
-                </div>
-              ) : null}
+                ) : (
+                  <p className="text-[13px] text-[#6a6a6a]">
+                    No items found for &lsquo;{query}&rsquo;.
+                  </p>
+                )}
+              </div>
 
-              {/* View all search results link */}
-              <div className="p-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs text-slate-500">Press Enter to view all results</span>
+              <div className="pt-3 border-t border-[#d9d5cc] flex items-center justify-between">
                 <button
                   type="button"
                   onClick={handleSearchSubmit}
-                  className="text-xs font-semibold text-red-600 hover:text-red-700 flex items-center gap-1"
+                  className="link-cta text-[13px] cursor-pointer"
                 >
-                  <span>See all results for &ldquo;{query}&rdquo;</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  View all results
                 </button>
-              </div>
-            </div>
-          ) : (
-            <div className="p-4">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2.5">
-                <Sparkles className="w-3.5 h-3.5 text-red-500" />
-                <span>Popular Searches</span>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {popularKeywords.map((item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    onClick={() => {
-                      setQuery(item);
-                      setIsOpen(true);
-                    }}
-                    className="text-xs bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-700 px-3 py-1.5 rounded-full transition"
-                  >
-                    {item}
-                  </button>
-                ))}
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  className="text-[12px] text-[#6a6a6a] hover:text-[#1a1a1a] cursor-pointer"
+                >
+                  Close
+                </button>
               </div>
             </div>
           )}

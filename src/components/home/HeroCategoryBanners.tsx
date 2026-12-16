@@ -1,104 +1,114 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
-
-interface BannerItem {
-  id: string;
-  line1: string;
-  line2: string;
-  image: string;
-  href: string;
-  alt: string;
-}
-
-const BANNERS: BannerItem[] = [
-  {
-    id: 'cordless-tools',
-    line1: 'CORDLESS',
-    line2: 'TOOLS',
-    image: '/banners/cordless-tools.jpg',
-    href: '/collections/power-tools',
-    alt: 'Cordless Industrial Power Tools',
-  },
-  {
-    id: 'power-tools',
-    line1: 'POWER',
-    line2: 'TOOLS',
-    image: '/banners/power-tools.jpg',
-    href: '/collections/power-tools',
-    alt: 'Heavy Duty Power Tools',
-  },
-  {
-    id: 'hand-tools',
-    line1: 'HAND',
-    line2: 'TOOLS',
-    image: '/banners/hand-tools.jpg',
-    href: '/collections/hand-tools',
-    alt: 'Mechanical Hand Tools',
-  },
-  {
-    id: 'garden-tools',
-    line1: 'GARDEN',
-    line2: 'TOOLS',
-    image: '/banners/garden-tools.jpg',
-    href: '/collections/outdoor-tools',
-    alt: 'Garden Pressure Washers and Outdoor Tools',
-  },
-  {
-    id: 'safety-equipments',
-    line1: 'SAFETY',
-    line2: 'EQUIPMENTS',
-    image: '/banners/safety-equipments.jpg',
-    href: '/collections/safety',
-    alt: 'Industrial Safety Equipment',
-  },
-];
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 export default function HeroCategoryBanners() {
   return (
-    <section className="bg-white pt-3 sm:pt-4 pb-2 sm:pb-3 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-          {BANNERS.map((banner) => {
-            const isLongWord = banner.line2 === 'EQUIPMENTS';
-            return (
-              <Link
-                key={banner.id}
-                href={banner.href}
-                className="group relative block overflow-hidden rounded-xl shadow-xs border border-slate-200/60 aspect-[16/8.5] bg-slate-900 hover:shadow-md transition-all duration-300 select-none"
-              >
-                {/* Background Product Image */}
-                <div className="absolute inset-0">
-                  <Image
-                    src={banner.image}
-                    alt={banner.alt}
-                    fill
-                    priority
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                </div>
-
-                {/* Distressed Rugged Category Typography */}
-                <div className="absolute inset-y-0 left-0 w-[55%] flex flex-col justify-center px-4 sm:px-5 lg:px-6 z-10 pointer-events-none">
-                  <h3
-                    className={`font-distressed text-white uppercase leading-[0.92] tracking-tight filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] ${
-                      isLongWord
-                        ? 'text-xl sm:text-2xl lg:text-[1.8rem] xl:text-[2.05rem]'
-                        : 'text-2xl sm:text-3xl lg:text-[2.2rem] xl:text-[2.45rem]'
-                    }`}
-                  >
-                    <span className="block">{banner.line1}</span>
-                    <span className="block mt-0.5 sm:mt-1">{banner.line2}</span>
-                  </h3>
-                </div>
+    <div className="bg-[#f5f3ee]">
+      {/* 1. Primary Hero Block (2-column editorial) */}
+      <section className="border-b border-[#d9d5cc]">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
+          {/* Left Editorial Copy */}
+          <div className="lg:col-span-6 px-6 lg:px-12 py-14 lg:py-24 flex flex-col justify-center">
+            <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a] mb-3">
+              Seasonal wardrobe
+            </p>
+            <h1 className="font-editorial text-[36px] sm:text-[48px] lg:text-[56px] font-normal text-[#1a1a1a] leading-[1.1] tracking-[-0.01em] mb-5">
+              Garments shaped for quiet ease
+            </h1>
+            <p className="text-[15px] text-[#333333] leading-[1.6] max-w-[44ch] mb-8">
+              A considered edit of breathable cotton polos, textured overshirts, and tailored menswear silhouettes—designed for enduring everyday wear.
+            </p>
+            <div>
+              <Link href="/collections" className="link-cta">
+                <span>Discover the collection</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.5]" />
               </Link>
-            );
-          })}
+            </div>
+          </div>
+
+          {/* Right Editorial Photography (3:4 portrait frame so full jacket is visible) */}
+          <div className="lg:col-span-6 bg-[#ebe7df] px-6 sm:px-12 py-10 lg:py-14 flex items-center justify-center">
+            <div className="relative w-full max-w-[440px] aspect-[3/4] bg-[#ebe7df] overflow-hidden">
+              <Image
+                src="/clothing/hero-editorial.jpg"
+                alt="Olive corduroy overshirt with white tee and light blue denim"
+                fill
+                priority
+                className="object-contain"
+                sizes="(max-width: 1024px) 100vw, 440px"
+              />
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* 2. Alternating Feature Row 1 (Image Left / Text Right) */}
+      <section className="border-b border-[#d9d5cc]">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-6 bg-[#ebe7df] px-6 sm:px-12 py-10 lg:py-14 flex items-center justify-center">
+            <div className="relative w-full max-w-[440px] aspect-[3/4] bg-[#ebe7df] overflow-hidden">
+              <Image
+                src="/clothing/tshirts/tshirt-10.jpg"
+                alt="Jacquard collar embroidered polo shirt"
+                fill
+                className="object-contain"
+                sizes="(max-width: 1024px) 100vw, 440px"
+              />
+            </div>
+          </div>
+          <div className="lg:col-span-6 px-6 lg:px-12 py-14 lg:py-24">
+            <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a] mb-3">
+              A curated selection
+            </p>
+            <h2 className="font-editorial text-[28px] sm:text-[36px] font-normal text-[#1a1a1a] leading-[1.2] mb-4">
+              Knit Polos &amp; Summer Tees
+            </h2>
+            <p className="text-[15px] text-[#333333] leading-[1.6] max-w-[42ch] mb-6">
+              Fine-gauge combed cotton polos, open-knit summer tees, and ribbed knitwear in calm earth and stone tones.
+            </p>
+            <Link href="/collections/t-shirts-polos" className="link-cta">
+              <span>Discover T-Shirts &amp; Polos</span>
+              <ArrowRight className="w-4 h-4 stroke-[1.5]" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Alternating Feature Row 2 (Text Left / Image Right) */}
+      <section className="border-b border-[#d9d5cc] bg-[#ebe7df]/30">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-6 order-2 lg:order-1 px-6 lg:px-12 py-14 lg:py-24">
+            <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a] mb-3">
+              Wardrobe essentials
+            </p>
+            <h2 className="font-editorial text-[28px] sm:text-[36px] font-normal text-[#1a1a1a] leading-[1.2] mb-4">
+              Shirts, Overshirts &amp; Jeans
+            </h2>
+            <p className="text-[15px] text-[#333333] leading-[1.6] max-w-[42ch] mb-6">
+              Soft-washed checked shirts, breathable linen overshirts, and straight-cut denim tailored for effortless proportion.
+            </p>
+            <Link href="/collections/shirts-overshirts" className="link-cta">
+              <span>Explore Shirts &amp; Jeans</span>
+              <ArrowRight className="w-4 h-4 stroke-[1.5]" />
+            </Link>
+          </div>
+          <div className="lg:col-span-6 order-1 lg:order-2 bg-[#ebe7df] px-6 sm:px-12 py-10 lg:py-14 flex items-center justify-center">
+            <div className="relative w-full max-w-[440px] aspect-[4/5] bg-[#ebe7df] overflow-hidden">
+              <Image
+                src="/clothing/menswear/menswear-14.jpg"
+                alt="Summer linen overshirt menswear look"
+                fill
+                className="object-contain"
+                sizes="(max-width: 1024px) 100vw, 440px"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

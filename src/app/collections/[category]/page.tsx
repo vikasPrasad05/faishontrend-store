@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = sub ? sub.name : matchedCategory?.name || category.replace(/-/g, ' ');
 
   return {
-    title: `${title} | IndusPro Industrial Tools`,
-    description: `Shop authentic ${title} with GST invoice and official warranty at IndusPro Tools & Machinery.`,
+    title: `${title} | FaishonTrend`,
+    description: `Shop authentic ${title} with GST invoice and official warranty at FaishonTrend.`,
   };
 }
 

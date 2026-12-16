@@ -1,136 +1,147 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  Wrench,
-  ShieldCheck,
-  Truck,
-  Building2,
-  Users,
-  Award,
-  ArrowRight,
-  Factory,
-  FileCheck2,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About Us | IndusPro Tools & Machinery India',
+  title: 'About Us | FaishonTrend India',
   description:
-    'Learn about IndusPro, India’s premier digital procurement platform for industrial machinery, heavy power tools, and workshop consumables.',
+    'Learn about FaishonTrend, India’s considered menswear destination for breathable knitwear, tailored shirts, outerwear, and denim.',
 };
 
 export default function AboutPage() {
   return (
-    <div className="bg-slate-50 min-h-screen py-10 sm:py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* Hero Banner */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="text-xs font-bold text-amber-600 uppercase tracking-widest">
-            Our Mission &amp; Heritage
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-            Powering India&apos;s Industrial Growth with Authentic MRO Tooling
+    <div className="bg-[#f5f3ee] min-h-screen">
+      {/* Editorial Hero */}
+      <section className="border-b border-[#d9d5cc] py-16 lg:py-24">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+          <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a] mb-3">
+            Our mission &amp; heritage
+          </p>
+          <h1 className="font-editorial text-[36px] sm:text-[48px] lg:text-[56px] font-normal text-[#1a1a1a] leading-[1.1] tracking-[-0.01em] max-w-[22ch] mb-6">
+            Garments shaped for quiet, everyday confidence
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            IndusPro Tools &amp; Machinery was established to solve the chronic supply-chain challenges faced by Indian manufacturing plants, fabrication workshops, and engineering contractors. We deliver genuine industrial machinery, accessories, and PPE with 100% compliance.
+          <p className="text-[15px] text-[#333333] leading-[1.6] max-w-[54ch]">
+            FaishonTrend was established to bring thoughtful proportion, natural fabrics, and calm minimal design to everyday menswear—from combed cotton polos and linen overshirts to straight-cut denim.
           </p>
         </div>
+      </section>
 
-        {/* Visual Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
-            <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center">
-              <Factory className="w-6 h-6" />
-            </div>
-            <h3 className="text-base font-bold text-slate-900">
-              Built for Indian MSMEs
-            </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              We empower over 45,000 small and medium manufacturing enterprises across automotive, aerospace, structural steel, and civil infrastructure with transparent bulk pricing.
+      {/* Three Pillars */}
+      <section className="bg-[#ebe7df] border-b border-[#d9d5cc] py-16 lg:py-20">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+          <div className="space-y-3">
+            <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a]">
+              01 · MSME Focus
+            </p>
+            <h2 className="font-editorial text-[24px] font-normal text-[#1a1a1a]">
+              Built for Indian industry
+            </h2>
+            <p className="text-[14px] text-[#333333] leading-[1.65]">
+              Supporting boutiques, corporate teams, and individual wardrobes across India with consistent sizing and transparent pricing.
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <h3 className="text-base font-bold text-slate-900">
-              Zero Counterfeit Guarantee
-            </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Every power tool, air compressor, and welding machine is sourced directly from OEM authorized channels with verifiable serial numbers and manufacturer warranty certificates.
+          <div className="space-y-3">
+            <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a]">
+              02 · Provenance
+            </p>
+            <h2 className="font-editorial text-[24px] font-normal text-[#1a1a1a]">
+              Authentic atelier fabrics
+            </h2>
+            <p className="text-[14px] text-[#333333] leading-[1.65]">
+              Every polo, shirt, jacket, and pair of jeans is crafted from quality-checked cotton, linen, and denim with 7-day easy exchanges.
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
-            <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center">
-              <Truck className="w-6 h-6" />
-            </div>
-            <h3 className="text-base font-bold text-slate-900">
-              Pan-India Hub Network
-            </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              With 5 regional fulfillment warehouses in Pune, Ahmedabad, Chennai, Bengaluru, and Delhi NCR, 85% of industrial orders reach customers within 24 to 48 hours.
+          <div className="space-y-3">
+            <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a]">
+              03 · Fulfilment
+            </p>
+            <h2 className="font-editorial text-[24px] font-normal text-[#1a1a1a]">
+              Pan-India dispatch
+            </h2>
+            <p className="text-[14px] text-[#333333] leading-[1.65]">
+              With regional centres in Ahmedabad, Pune, Chennai, Bengaluru, and Delhi NCR, most garment orders arrive within 24 to 48 hours.
             </p>
           </div>
         </div>
+      </section>
 
-        {/* Story Section */}
-        <div className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-4">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Solving the MRO Procurement Puzzle
+      {/* Editorial Story Row */}
+      <section className="border-b border-[#d9d5cc] py-16 lg:py-24">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-6 space-y-5">
+            <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a]">
+              The catalogue philosophy
+            </p>
+            <h2 className="font-editorial text-[28px] sm:text-[36px] font-normal text-[#1a1a1a] leading-[1.2]">
+              Crafted for everyday versatility
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              For decades, plant maintenance managers struggled with fragmented hardware markets, spurious duplicate spare parts, delayed logistics, and invoices lacking proper GST documentation.
+            <p className="text-[15px] text-[#333333] leading-[1.6] max-w-[48ch]">
+              We believe getting dressed should feel calm and effortless. Instead of loud logos or fleeting trends, our collections focus on breathable weaves, clean tailoring, and versatile earth tones.
             </p>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              IndusPro built an end-to-end digital procurement platform specifically tailored for Indian industrial tax structures. Customers can seamlessly browse 10,000+ certified tools, verify technical specifications, check stock across regional hubs, and download GST tax invoices to claim 100% Input Tax Credit (ITC).
+            <p className="text-[15px] text-[#333333] leading-[1.6] max-w-[48ch]">
+              FaishonTrend brings together curated knitwear, casual shirting, outerwear, and denim—delivered directly to your doorstep with transparent GST invoicing.
             </p>
-
-            <div className="pt-2">
-              <Link
-                href="/bulk-order"
-                className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-6 py-3 rounded-xl text-xs inline-flex items-center gap-2 transition shadow-sm"
-              >
-                <span>Partner with IndusPro for B2B Supply</span>
-                <ArrowRight className="w-4 h-4" />
+            <div className="pt-3">
+              <Link href="/bulk-order" className="link-cta">
+                <span>Partner with us for B2B supply</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.5]" />
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative aspect-4/3 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+          <div className="lg:col-span-6 relative aspect-[4/3] bg-[#ebe7df] overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80"
-              alt="Industrial Assembly and Tooling"
+              src="/clothing/menswear/menswear-12.jpg"
+              alt="FaishonTrend seasonal menswear atelier"
               fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 450px"
+              className="object-cover object-top"
+              sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </div>
         </div>
+      </section>
 
-        {/* Statistics Bar */}
-        <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div>
-            <div className="text-3xl sm:text-4xl font-black text-amber-400 mb-1">50,000+</div>
-            <div className="text-xs font-bold text-slate-300">Deliveries Completed</div>
+      {/* Quiet Figures Bar */}
+      <section className="py-16 lg:py-20 bg-[#ebe7df]/40">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="border-t border-[#d9d5cc] pt-5">
+            <div className="font-editorial text-[36px] sm:text-[42px] text-[#1a1a1a] leading-none mb-2">
+              50,000+
+            </div>
+            <div className="text-[12px] text-[#6a6a6a] tracking-[0.02em]">
+              Deliveries completed
+            </div>
           </div>
-          <div>
-            <div className="text-3xl sm:text-4xl font-black text-white mb-1">10,000+</div>
-            <div className="text-xs font-bold text-slate-300">Industrial SKUs</div>
+          <div className="border-t border-[#d9d5cc] pt-5">
+            <div className="font-editorial text-[36px] sm:text-[42px] text-[#1a1a1a] leading-none mb-2">
+              10,000+
+            </div>
+            <div className="text-[12px] text-[#6a6a6a] tracking-[0.02em]">
+              Curated Styles
+            </div>
           </div>
-          <div>
-            <div className="text-3xl sm:text-4xl font-black text-emerald-400 mb-1">100%</div>
-            <div className="text-xs font-bold text-slate-300">GST Compliant Invoicing</div>
+          <div className="border-t border-[#d9d5cc] pt-5">
+            <div className="font-editorial text-[36px] sm:text-[42px] text-[#1a1a1a] leading-none mb-2">
+              100%
+            </div>
+            <div className="text-[12px] text-[#6a6a6a] tracking-[0.02em]">
+              GST compliant invoicing
+            </div>
           </div>
-          <div>
-            <div className="text-3xl sm:text-4xl font-black text-blue-400 mb-1">5 Hubs</div>
-            <div className="text-xs font-bold text-slate-300">Experience Centers</div>
+          <div className="border-t border-[#d9d5cc] pt-5">
+            <div className="font-editorial text-[36px] sm:text-[42px] text-[#1a1a1a] leading-none mb-2">
+              5 Hubs
+            </div>
+            <div className="text-[12px] text-[#6a6a6a] tracking-[0.02em]">
+              Regional supply centres
+            </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

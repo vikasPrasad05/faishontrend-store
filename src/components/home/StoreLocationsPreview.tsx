@@ -23,10 +23,10 @@ export default function StoreLocationsPreview() {
             </p>
           </div>
           <Link
-            href="/stores"
+            href="/contact"
             className="text-xs sm:text-sm font-bold text-amber-600 hover:text-amber-700 flex items-center gap-1 self-start sm:self-auto transition"
           >
-            <span>View All Store Hubs</span>
+            <span>Contact Our Store Hubs</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -83,10 +83,10 @@ export default function StoreLocationsPreview() {
                   <span>View on Google Maps</span>
                 </a>
                 <Link
-                  href={`/stores?id=${store.id}`}
+                  href="/contact"
                   className="text-xs font-semibold text-slate-700 hover:text-slate-950 underline"
                 >
-                  Store Details
+                  Contact Store
                 </Link>
               </div>
             </div>

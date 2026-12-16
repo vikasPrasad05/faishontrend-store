@@ -3,17 +3,7 @@
 import React, { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useShop } from '@/context/ShopContext';
-import {
-  FileText,
-  Building2,
-  Send,
-  CheckCircle2,
-  FileCheck2,
-  ShieldCheck,
-  Percent,
-  Truck,
-  Paperclip,
-} from 'lucide-react';
+import { Paperclip } from 'lucide-react';
 
 function BulkOrderContent() {
   const searchParams = useSearchParams();
@@ -29,9 +19,14 @@ function BulkOrderContent() {
     phone: '+91 98230 44120',
     gstin: '27AABCA1234F1Z6',
     city: 'Pune',
-    productRequirement: prefillProduct || (prefillSku ? `Tool Model / SKU: ${prefillSku}` : 'Bosch Heavy Angle Grinders (100mm) & Welding Machines'),
-    quantity: '25 Units',
-    message: 'Looking for best wholesale commercial pricing for plant expansion with 100% GST tax credit. Require delivery to Bhosari MIDC.',
+    productRequirement:
+      prefillProduct ||
+      (prefillSku
+        ? `Style / SKU: ${prefillSku}`
+        : 'Jacquard Collar Polos & Linen Summer Overshirts'),
+    quantity: '50 Pieces',
+    message:
+      'Looking for wholesale boutique pricing with assorted sizes (S to XXL) and GST tax invoice.',
     fileName: '',
   });
 
@@ -40,7 +35,11 @@ function BulkOrderContent() {
     setSubmitted(true);
     addBulkQuote({
       id: 'RFQ-' + Math.floor(1000 + Math.random() * 9000),
-      date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+      date: new Date().toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      }),
       name: formData.name,
       company: formData.company,
       email: formData.email,
@@ -53,189 +52,217 @@ function BulkOrderContent() {
       fileName: formData.fileName,
       status: 'Pending',
     });
-    addToast('Bulk quote request submitted! Our B2B engineering team will respond within 4 hours.', 'success');
+    addToast(
+      'Bulk quote request submitted. Our B2B desk will respond within 4 working hours.',
+      'success'
+    );
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen py-10 sm:py-14">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 uppercase tracking-wider mb-1">
-            <Building2 className="w-4 h-4" />
-            <span>Industrial B2B Procurement Desk</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-            Request Bulk Wholesale Price Quote
+    <div className="bg-[#f5f3ee] min-h-screen">
+      {/* Editorial Header */}
+      <section className="border-b border-[#d9d5cc] py-16 lg:py-20">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+          <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a] mb-3">
+            Boutique &amp; Corporate Desk
+          </p>
+          <h1 className="font-editorial text-[36px] sm:text-[48px] font-normal text-[#1a1a1a] leading-[1.1] tracking-[-0.01em] mb-4 max-w-[20ch]">
+            Request a bulk apparel quotation
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
-            Supplying Indian fabrication plants, automotive OEM suppliers, civil contractors, and MRO teams with direct factory pricing and Input Tax Credit.
+          <p className="text-[15px] text-[#333333] leading-[1.6] max-w-[52ch]">
+            Supplying fashion boutiques, corporate teams, and hospitality groups with custom size runs, wholesale pricing, and 100% GST Input Tax Credit.
           </p>
         </div>
+      </section>
 
-        {/* 3 Pillars */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-          <div className="bg-white p-4 rounded-xl border border-slate-200 text-center shadow-xs">
-            <Percent className="w-6 h-6 text-amber-500 mx-auto mb-2" />
-            <h4 className="text-xs font-bold text-slate-900">Tiered Volume Pricing</h4>
-            <p className="text-[11px] text-slate-500 mt-0.5">Special wholesale slabs for 10+ and 50+ units.</p>
+      {/* Three Pillars */}
+      <section className="bg-[#ebe7df] border-b border-[#d9d5cc] py-10">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <h2 className="text-[14px] font-medium text-[#1a1a1a] mb-1">
+              Tiered volume pricing
+            </h2>
+            <p className="text-[13px] text-[#6a6a6a] leading-relaxed">
+              Dedicated commercial slabs for orders exceeding 10 and 50 units.
+            </p>
           </div>
-          <div className="bg-white p-4 rounded-xl border border-slate-200 text-center shadow-xs">
-            <FileCheck2 className="w-6 h-6 text-emerald-600 mx-auto mb-2" />
-            <h4 className="text-xs font-bold text-slate-900">100% ITC Claimable</h4>
-            <p className="text-[11px] text-slate-500 mt-0.5">Formal GST Tax Invoices reflecting in GSTR-2B.</p>
+          <div>
+            <h2 className="text-[14px] font-medium text-[#1a1a1a] mb-1">
+              100% ITC claimable
+            </h2>
+            <p className="text-[13px] text-[#6a6a6a] leading-relaxed">
+              Formal GST tax invoices reflecting directly in GSTR-2B.
+            </p>
           </div>
-          <div className="bg-white p-4 rounded-xl border border-slate-200 text-center shadow-xs">
-            <Truck className="w-6 h-6 text-blue-600 mx-auto mb-2" />
-            <h4 className="text-xs font-bold text-slate-900">Direct Factory Freight</h4>
-            <p className="text-[11px] text-slate-500 mt-0.5">Palletized dispatch directly to plant site.</p>
+          <div>
+            <h2 className="text-[14px] font-medium text-[#1a1a1a] mb-1">
+              Direct plant freight
+            </h2>
+            <p className="text-[13px] text-[#6a6a6a] leading-relaxed">
+              Palletised surface dispatch scheduled directly to your workshop gate.
+            </p>
           </div>
         </div>
+      </section>
 
-        {/* Form Container */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-xs">
-          {submitted ? (
-            <div className="text-center py-8">
-              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-10 h-10" />
-              </div>
-              <h3 className="text-xl font-black text-slate-900 mb-2">
-                RFQ Quote Request Received!
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mb-6">
-                Our B2B key account manager has received your bill of materials for <strong>{formData.company}</strong>. We will email the formal stamped quotation within 4 working hours.
-              </p>
-              <button
-                type="button"
-                onClick={() => setSubmitted(false)}
-                className="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-6 py-2.5 rounded-xl transition"
-              >
-                Submit Another Inquiry
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Contact Person Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Ramesh Patel"
-                    className="w-full h-11 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Company / Organization Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    placeholder="e.g. Precision Engineering Works Ltd"
-                    className="w-full h-11 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Business Email *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="procurement@company.com"
-                    className="w-full h-11 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Phone / Mobile Number *
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="+91 98230 00000"
-                    className="w-full h-11 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500 font-mono"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Company GST Number (GSTIN) *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    maxLength={15}
-                    value={formData.gstin}
-                    onChange={(e) => setFormData({ ...formData, gstin: e.target.value.toUpperCase() })}
-                    placeholder="e.g. 27AABCA1234F1Z6"
-                    className="w-full h-11 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500 font-mono uppercase"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Delivery City / Industrial Area *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.city}
-                    onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    placeholder="e.g. Sanand GIDC, Ahmedabad"
-                    className="w-full h-11 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500"
-                  />
+      {/* RFQ Form */}
+      <section className="py-12 lg:py-20">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+          <div className="max-w-4xl bg-[#ffffff] border border-[#d9d5cc] p-6 sm:p-12">
+            {submitted ? (
+              <div className="py-10 space-y-5">
+                <p className="text-[12px] tracking-[0.06em] uppercase text-[#4a5a3a]">
+                  Inquiry received
+                </p>
+                <h2 className="font-editorial text-[32px] text-[#1a1a1a] leading-[1.2]">
+                  Your RFQ has been logged
+                </h2>
+                <p className="text-[15px] text-[#333333] leading-[1.6] max-w-[48ch]">
+                  Our B2B key account manager has received the bill of materials for{' '}
+                  <span className="text-[#1a1a1a] font-medium">{formData.company}</span>. A stamped commercial proforma will be dispatched within 4 working hours.
+                </p>
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="btn-aesop-ghost"
+                  >
+                    Submit another inquiry
+                  </button>
                 </div>
               </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-8">
+                <div className="pb-4 border-b border-[#d9d5cc]">
+                  <h2 className="font-editorial text-[26px] text-[#1a1a1a]">
+                    Organisation &amp; consignment details
+                  </h2>
+                </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Product Requirement / SKUs Needed *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formData.productRequirement}
-                  onChange={(e) => setFormData({ ...formData, productRequirement: e.target.value })}
-                  placeholder="e.g. Bosch GWS 600 (100mm Grinder), ESAB ARC 200i, Stanley Sockets"
-                  className="w-full h-11 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500"
-                />
-              </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-[12px] text-[#6a6a6a] mb-2">
+                      Contact person name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="e.g. Ramesh Patel"
+                      className="w-full h-12 px-3 text-[13px] bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
+                    />
+                  </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-[12px] text-[#6a6a6a] mb-2">
+                      Company or organisation name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                      placeholder="e.g. Precision Engineering Works Ltd"
+                      className="w-full h-12 px-3 text-[13px] bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[12px] text-[#6a6a6a] mb-2">
+                      Business email *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="procurement@company.com"
+                      className="w-full h-12 px-3 text-[13px] bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[12px] text-[#6a6a6a] mb-2">
+                      Phone or mobile number *
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="+91 98230 00000"
+                      className="w-full h-12 px-3 text-[13px] bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[12px] text-[#6a6a6a] mb-2">
+                      Company GST number (GSTIN) *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      maxLength={15}
+                      value={formData.gstin}
+                      onChange={(e) =>
+                        setFormData({ ...formData, gstin: e.target.value.toUpperCase() })
+                      }
+                      placeholder="e.g. 27AABCA1234F1Z6"
+                      className="w-full h-12 px-3 text-[13px] bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none uppercase"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[12px] text-[#6a6a6a] mb-2">
+                      Delivery city / industrial estate *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.city}
+                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                      placeholder="e.g. Sanand GIDC, Ahmedabad"
+                      className="w-full h-12 px-3 text-[13px] bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Estimated Order Quantity *
+                  <label className="block text-[12px] text-[#6a6a6a] mb-2">
+                    Product requirement / SKUs needed *
                   </label>
                   <input
                     type="text"
                     required
-                    value={formData.quantity}
-                    onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-                    placeholder="e.g. 50 units or 12 sets"
-                    className="w-full h-11 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500"
+                    value={formData.productRequirement}
+                    onChange={(e) =>
+                      setFormData({ ...formData, productRequirement: e.target.value })
+                    }
+                    placeholder="e.g. Bosch GWS 600, ESAB ARC 200i, Stanley Sockets"
+                    className="w-full h-12 px-3 text-[13px] bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Upload BOQ / RFQ Excel or PDF (Optional)
-                  </label>
-                  <div className="relative">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-[12px] text-[#6a6a6a] mb-2">
+                      Estimated order quantity *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.quantity}
+                      onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
+                      placeholder="e.g. 50 units or 12 sets"
+                      className="w-full h-12 px-3 text-[13px] bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[12px] text-[#6a6a6a] mb-2">
+                      Attach BOQ / RFQ spreadsheet or PDF (optional)
+                    </label>
                     <input
                       type="file"
                       id="boqFile"
@@ -247,51 +274,55 @@ function BulkOrderContent() {
                     />
                     <label
                       htmlFor="boqFile"
-                      className="w-full h-11 px-3 text-xs bg-slate-50 hover:bg-slate-100 border border-slate-300 rounded-lg flex items-center justify-between cursor-pointer text-slate-600 transition"
+                      className="w-full h-12 px-3 text-[13px] border border-[#d9d5cc] hover:border-[#1a1a1a] flex items-center justify-between cursor-pointer text-[#6a6a6a] transition-colors"
                     >
-                      <span className="truncate">{formData.fileName || 'Attach Tender / Excel BOM'}</span>
-                      <Paperclip className="w-4 h-4 text-slate-400" />
+                      <span className="truncate">
+                        {formData.fileName || 'Attach Tender / Excel BOM'}
+                      </span>
+                      <Paperclip className="w-4 h-4 stroke-[1.5]" />
                     </label>
                   </div>
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Additional Technical Specifications / Delivery Deadline
-                </label>
-                <textarea
-                  rows={3}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Specify any voltage ratings, delivery schedule requirements, or test certificates..."
-                  className="w-full p-3 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500"
-                />
-              </div>
+                <div>
+                  <label className="block text-[12px] text-[#6a6a6a] mb-2">
+                    Technical specifications or delivery schedule
+                  </label>
+                  <textarea
+                    rows={4}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Specify voltage ratings, delivery schedule, or calibration certificates…"
+                    className="w-full p-3 text-[13px] bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
+                  />
+                </div>
 
-              <button
-                type="submit"
-                className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black py-4 px-6 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2"
-              >
-                <Send className="w-4 h-4" />
-                <span>Request Bulk Wholesale Price Quote</span>
-              </button>
-
-              <div className="flex items-center justify-center gap-2 text-xs text-slate-400 text-center pt-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Quotes provided within 4 working hours with stamped commercial proforma.</span>
-              </div>
-            </form>
-          )}
+                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <button type="submit" className="btn-aesop">
+                    Request wholesale quotation
+                  </button>
+                  <span className="text-[12px] text-[#6a6a6a]">
+                    Stamped proforma issued within 4 working hours.
+                  </span>
+                </div>
+              </form>
+            )}
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
 
 export default function BulkOrderPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-xs text-slate-500">Loading B2B Quote Desk...</div>}>
+    <Suspense
+      fallback={
+        <div className="bg-[#f5f3ee] py-24 text-center text-[13px] text-[#6a6a6a]">
+          Loading B2B quotation desk…
+        </div>
+      }
+    >
       <BulkOrderContent />
     </Suspense>
   );
