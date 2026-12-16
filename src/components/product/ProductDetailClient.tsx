@@ -45,7 +45,8 @@ export default function ProductDetailClient({
 
   useEffect(() => {
     addRecentlyViewed(product);
-  }, [product, addRecentlyViewed]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product.id]);
 
   const handleAddToCart = () => {
     if (isOutOfStock) return;

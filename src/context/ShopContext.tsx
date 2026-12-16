@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { Product, CartItem, Order, BulkQuote, ContactQuery } from '@/types';
 import { PRODUCTS as INITIAL_PRODUCTS } from '@/data/products';
 
@@ -566,12 +566,13 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     return wishlist.some((item) => item.id === productId);
   };
 
-  const addRecentlyViewed = (product: Product) => {
+  const addRecentlyViewed = useCallback((product: Product) => {
     setRecentlyViewed((prev) => {
+      if (prev[0]?.id === product.id) return prev;
       const filtered = prev.filter((p) => p.id !== product.id);
       return [product, ...filtered].slice(0, 8);
     });
-  };
+  }, []);
 
   const applyCoupon = (code: string) => {
     const cleanCode = code.trim().toUpperCase();
