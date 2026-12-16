@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/types';
+import { PRODUCTS as STATIC_PRODUCTS } from '@/data/products';
 import { useShop } from '@/context/ShopContext';
 
 interface KithProductCardProps {
@@ -15,6 +16,9 @@ export default function KithProductCard({ product }: KithProductCardProps) {
   const [added, setAdded] = useState(false);
   const isOutOfStock = product.stock === 0;
   const secondImage = product.images[1] || product.images[0];
+  const productHref = STATIC_PRODUCTS.some((p) => p.slug === product.slug)
+    ? `/product/${product.slug}`
+    : `/product/custom?slug=${encodeURIComponent(product.slug)}`;
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -38,7 +42,7 @@ export default function KithProductCard({ product }: KithProductCardProps) {
     <article className="group relative flex flex-col font-sans">
       {/* 3:4 Portrait Image Container on #f4f4f4 with object-top for aligned full-garment framing */}
       <div className="relative aspect-[3/4] w-full bg-[#f4f4f4] overflow-hidden">
-        <Link href={`/product/${product.slug}`} className="block w-full h-full">
+        <Link href={productHref} className="block w-full h-full">
           <Image
             src={product.images[0]}
             alt={product.name}
@@ -102,7 +106,7 @@ export default function KithProductCard({ product }: KithProductCardProps) {
           }`}
         >
           <Link
-            href={`/product/${product.slug}`}
+            href={productHref}
             className="hover:underline underline-offset-2"
           >
             {product.name}

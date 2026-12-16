@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { PRODUCTS } from '@/data/products';
 import ProductDetailClient from '@/components/product/ProductDetailClient';
 import { notFound } from 'next/navigation';
@@ -9,7 +9,7 @@ interface Props {
 }
 
 export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+  return [...PRODUCTS.map((p) => ({ slug: p.slug })), { slug: 'custom' }];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -40,6 +40,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
+
+  if (slug === 'custom') {
+    return (
+      <Suspense
+        fallback={
+          <div className="bg-[#f5f3ee] py-24 text-center text-[13px] text-[#6a6a6a]">
+            Loading garment…
+          </div>
+        }
+      >
+        <ProductDetailClient
+          product={PRODUCTS[0]}
+          relatedProducts={PRODUCTS.slice(1, 5)}
+          isCustomLookup
+        />
+      </Suspense>
+    );
+  }
+
   const product = PRODUCTS.find((p) => p.slug === slug);
 
   if (!product) {

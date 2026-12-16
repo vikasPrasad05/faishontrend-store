@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Heart, Eye } from 'lucide-react';
 import { Product } from '@/types';
+import { PRODUCTS as STATIC_PRODUCTS } from '@/data/products';
 import { useShop } from '@/context/ShopContext';
 
 interface ProductCardProps {
@@ -17,6 +18,9 @@ export default function ProductCard({ product }: ProductCardProps) {
   const inWishlist = isInWishlist(product.id);
   const isOutOfStock = product.stock === 0;
   const secondImage = product.images[1] || product.images[0];
+  const productHref = STATIC_PRODUCTS.some((p) => p.slug === product.slug)
+    ? `/product/${product.slug}`
+    : `/product/custom?slug=${encodeURIComponent(product.slug)}`;
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -35,7 +39,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       {/* Portrait Image Container (3:4, --color-bg-alt, object-top so tall garments align cleanly) */}
       <div>
         <div className="relative aspect-[3/4] w-full bg-[#ebe7df] overflow-hidden mb-4">
-          <Link href={`/product/${product.slug}`} className="block w-full h-full">
+          <Link href={productHref} className="block w-full h-full">
             <Image
               src={product.images[0]}
               alt={product.name}
@@ -101,7 +105,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Product Name (H3) */}
         <h3 className="text-[15px] sm:text-[16px] font-normal text-[#1a1a1a] leading-[1.35] mb-1.5">
           <Link
-            href={`/product/${product.slug}`}
+            href={productHref}
             className="hover:underline underline-offset-4 decoration-1 line-clamp-2"
           >
             {product.name}

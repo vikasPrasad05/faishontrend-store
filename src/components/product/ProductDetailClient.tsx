@@ -12,16 +12,19 @@ import { Heart, Plus, Minus, ArrowRight } from 'lucide-react';
 interface ProductDetailClientProps {
   product: Product;
   relatedProducts: Product[];
+  isCustomLookup?: boolean;
 }
 
 const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
 
 export default function ProductDetailClient({
-  product,
-  relatedProducts,
+  product: initialProduct,
+  relatedProducts: initialRelated,
+  isCustomLookup = false,
 }: ProductDetailClientProps) {
   const router = useRouter();
   const {
+    products: liveProducts,
     addToCart,
     toggleWishlist,
     isInWishlist,
@@ -29,6 +32,30 @@ export default function ProductDetailClient({
     recentlyViewed,
     setIsDrawerOpen,
   } = useShop();
+
+  const [customSlug, setCustomSlug] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isCustomLookup && typeof window !== 'undefined') {
+      const slugParam = new URLSearchParams(window.location.search).get('slug');
+      setCustomSlug(slugParam);
+    }
+  }, [isCustomLookup]);
+
+  const product =
+    (customSlug
+      ? liveProducts.find((p) => p.slug === customSlug)
+      : liveProducts.find((p) => p.id === initialProduct.id)) || initialProduct;
+
+  const relatedProducts = isCustomLookup
+    ? liveProducts
+        .filter(
+          (p) =>
+            p.id !== product.id &&
+            (p.subcategory === product.subcategory || p.category === product.category)
+        )
+        .slice(0, 4)
+    : initialRelated;
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [selectedSize, setSelectedSize] = useState('M');
