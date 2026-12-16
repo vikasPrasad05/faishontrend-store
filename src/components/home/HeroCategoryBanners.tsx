@@ -13,7 +13,7 @@ export default function HeroCategoryBanners() {
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
           {/* Left Editorial Copy */}
           <div className="lg:col-span-6 px-6 lg:px-12 py-14 lg:py-24 flex flex-col justify-center">
-            <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a] mb-3">
+            <p className="inline-block w-fit bg-[#1a1a1a] text-[#f5f3ee] px-2.5 py-1 text-[11px] tracking-[0.06em] uppercase mb-3">
               Seasonal wardrobe
             </p>
             <h1 className="font-editorial text-[36px] sm:text-[48px] lg:text-[56px] font-normal text-[#1a1a1a] leading-[1.1] tracking-[-0.01em] mb-5">
@@ -61,7 +61,7 @@ export default function HeroCategoryBanners() {
             </div>
           </div>
           <div className="lg:col-span-6 px-6 lg:px-12 py-14 lg:py-24">
-            <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a] mb-3">
+            <p className="inline-block w-fit bg-[#1a1a1a] text-[#f5f3ee] px-2.5 py-1 text-[11px] tracking-[0.06em] uppercase mb-3">
               A curated selection
             </p>
             <h2 className="font-editorial text-[28px] sm:text-[36px] font-normal text-[#1a1a1a] leading-[1.2] mb-4">
@@ -82,7 +82,7 @@ export default function HeroCategoryBanners() {
       <section className="border-b border-[#d9d5cc] bg-[#ebe7df]/30">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
           <div className="lg:col-span-6 order-2 lg:order-1 px-6 lg:px-12 py-14 lg:py-24">
-            <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a] mb-3">
+            <p className="inline-block w-fit bg-[#1a1a1a] text-[#f5f3ee] px-2.5 py-1 text-[11px] tracking-[0.06em] uppercase mb-3">
               Wardrobe essentials
             </p>
             <h2 className="font-editorial text-[28px] sm:text-[36px] font-normal text-[#1a1a1a] leading-[1.2] mb-4">
