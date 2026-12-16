@@ -23,7 +23,7 @@ import {
   Lock,
 } from 'lucide-react';
 
-const ADMIN_ID = process.env.NEXT_PUBLIC_ADMIN_ID || 'admin@faishontrend.in';
+const ADMIN_ID = process.env.NEXT_PUBLIC_ADMIN_ID || 'admin123@gmail.com';
 const ADMIN_PASS = process.env.NEXT_PUBLIC_ADMIN_PASS || 'admin123';
 
 type AdminTab = 'overview' | 'products' | 'orders' | 'customers';
@@ -430,7 +430,7 @@ export default function AdminPanelPage() {
                 required
                 value={adminIdInput}
                 onChange={(e) => setAdminIdInput(e.target.value)}
-                placeholder="admin@faishontrend.in"
+                placeholder="admin123@gmail.com"
                 className="w-full h-11 px-3 bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
               />
             </div>
