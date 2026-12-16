@@ -307,11 +307,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     phone: string;
     company?: string;
     gstin?: string;
-  } | null>({
-    name: 'Vikas Sharma',
-    email: 'vikas@faishontrend.in',
-    phone: '+91 98230 44120',
-  });
+  } | null>(null);
   const [orders, setOrders] = useState<Order[]>(INITIAL_ORDERS);
   const [customers, setCustomers] = useState<CustomerRecord[]>([
     {

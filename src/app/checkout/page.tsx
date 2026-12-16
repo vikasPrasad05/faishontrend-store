@@ -19,8 +19,14 @@ export default function CheckoutPage() {
     shippingCost,
     couponDiscount,
     user,
+    login,
     addOrder,
   } = useShop();
+
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [authEmail, setAuthEmail] = useState('');
+  const [authName, setAuthName] = useState('');
+  const [authPhone, setAuthPhone] = useState('');
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -66,6 +72,120 @@ export default function CheckoutPage() {
         <Link href="/collections" className="btn-aesop mt-2">
           Browse collection
         </Link>
+      </div>
+    );
+  }
+
+  if (!user) {
+    const handleCheckoutAuth = (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!authEmail.trim()) return;
+      const resolvedName = authName.trim() || authEmail.split('@')[0] || 'Customer';
+      const resolvedPhone = authPhone.trim() || '+91 98230 00000';
+      login({
+        name: resolvedName,
+        email: authEmail.trim(),
+        phone: resolvedPhone,
+      });
+      setFormData((prev) => ({
+        ...prev,
+        fullName: resolvedName,
+        email: authEmail.trim(),
+        phone: resolvedPhone,
+      }));
+    };
+
+    return (
+      <div className="bg-[#f5f3ee] min-h-[75vh] py-14 lg:py-20 px-6">
+        <div className="max-w-md mx-auto bg-[#ffffff] border border-[#d9d5cc] p-8 sm:p-10 space-y-6">
+          <div className="pb-4 border-b border-[#d9d5cc]">
+            <p className="text-[11px] uppercase tracking-[0.06em] text-[#6a6a6a] mb-2">
+              Checkout Authentication
+            </p>
+            <h1 className="font-editorial text-[30px] text-[#1a1a1a] leading-[1.15]">
+              Sign in to continue
+            </h1>
+            <p className="text-[13px] text-[#6a6a6a] mt-2">
+              Please sign in or create an account before placing your order. Your cart items are saved.
+            </p>
+          </div>
+
+          <div className="flex border-b border-[#d9d5cc]">
+            <button
+              type="button"
+              onClick={() => setAuthMode('login')}
+              className={`flex-1 pb-3 text-[13px] border-b transition-colors cursor-pointer ${
+                authMode === 'login'
+                  ? 'border-[#1a1a1a] text-[#1a1a1a] font-medium'
+                  : 'border-transparent text-[#6a6a6a] hover:text-[#1a1a1a]'
+              }`}
+            >
+              Sign in
+            </button>
+            <button
+              type="button"
+              onClick={() => setAuthMode('register')}
+              className={`flex-1 pb-3 text-[13px] border-b transition-colors cursor-pointer ${
+                authMode === 'register'
+                  ? 'border-[#1a1a1a] text-[#1a1a1a] font-medium'
+                  : 'border-transparent text-[#6a6a6a] hover:text-[#1a1a1a]'
+              }`}
+            >
+              Register account
+            </button>
+          </div>
+
+          <form onSubmit={handleCheckoutAuth} className="space-y-4 text-[13px]">
+            <div>
+              <label className="block text-[12px] text-[#6a6a6a] mb-1.5">
+                Email address *
+              </label>
+              <input
+                type="email"
+                required
+                value={authEmail}
+                onChange={(e) => setAuthEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full h-11 px-3 bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
+              />
+            </div>
+
+            {authMode === 'register' && (
+              <>
+                <div>
+                  <label className="block text-[12px] text-[#6a6a6a] mb-1.5">
+                    Full name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={authName}
+                    onChange={(e) => setAuthName(e.target.value)}
+                    placeholder="e.g. Ramesh Patel"
+                    className="w-full h-11 px-3 bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[12px] text-[#6a6a6a] mb-1.5">
+                    Mobile number *
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    value={authPhone}
+                    onChange={(e) => setAuthPhone(e.target.value)}
+                    placeholder="+91 98230 00000"
+                    className="w-full h-11 px-3 bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
+                  />
+                </div>
+              </>
+            )}
+
+            <button type="submit" className="btn-aesop w-full h-11 mt-2">
+              {authMode === 'login' ? 'Sign in & continue to checkout' : 'Register & continue to checkout'}
+            </button>
+          </form>
+        </div>
       </div>
     );
   }
