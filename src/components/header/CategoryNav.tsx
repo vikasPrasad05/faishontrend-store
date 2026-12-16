@@ -128,7 +128,7 @@ export default function CategoryNav() {
               <Link
                 href={item.href}
                 onFocus={() => setActiveId(item.groups ? item.id : null)}
-                className={`text-[13px] tracking-[0.02em] py-2 transition-colors whitespace-nowrap ${
+                className={`text-[14px] sm:text-[15px] tracking-[0.02em] py-2 transition-colors whitespace-nowrap ${
                   isActive
                     ? 'text-[#1a1a1a] underline underline-offset-4 decoration-1'
                     : 'text-[#333333] hover:text-[#1a1a1a]'
