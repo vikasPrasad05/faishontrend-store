@@ -1,10 +1,18 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "faishontrend-store",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "faishontrend-db",
+      "database_id": "6e9c5030-cbf7-49b2-9624-5a2f3c12c480"
+    }
+  ]
 }
-

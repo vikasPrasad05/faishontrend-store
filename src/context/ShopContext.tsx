@@ -379,6 +379,37 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       setHasHydrated(true);
     }
 
+    // Fetch live shared state from Cloudflare D1 Worker API
+    (async () => {
+      try {
+        const [prodRes, ordRes, custRes] = await Promise.all([
+          fetch('/api/products'),
+          fetch('/api/orders'),
+          fetch('/api/customers'),
+        ]);
+        if (prodRes.ok) {
+          const d = (await prodRes.json()) as { products?: Product[] };
+          if (Array.isArray(d.products) && d.products.length > 0) {
+            setProducts(d.products);
+          }
+        }
+        if (ordRes.ok) {
+          const d = (await ordRes.json()) as { orders?: Order[] };
+          if (Array.isArray(d.orders) && d.orders.length > 0) {
+            setOrders(d.orders);
+          }
+        }
+        if (custRes.ok) {
+          const d = (await custRes.json()) as { customers?: CustomerRecord[] };
+          if (Array.isArray(d.customers) && d.customers.length > 0) {
+            setCustomers(d.customers);
+          }
+        }
+      } catch {
+        // Offline / local dev fallback uses localStorage
+      }
+    })();
+
     // Cross-tab live sync (if Admin is open in another tab)
     const handleStorage = (e: StorageEvent) => {
       try {
@@ -475,16 +506,28 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
   // Product Admin Operations
   const updateProductStock = (productId: string, newStock: number) => {
+    const safeStock = Math.max(0, newStock);
     setProducts((prev) =>
-      prev.map((p) => (p.id === productId ? { ...p, stock: Math.max(0, newStock) } : p))
+      prev.map((p) => (p.id === productId ? { ...p, stock: safeStock } : p))
     );
+    fetch(`/api/products/${encodeURIComponent(productId)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ stock: safeStock }),
+    }).catch(() => {});
     addToast('Product stock updated successfully', 'success');
   };
 
   const updateProductPrice = (productId: string, newPrice: number) => {
+    const safePrice = Math.max(1, newPrice);
     setProducts((prev) =>
-      prev.map((p) => (p.id === productId ? { ...p, price: Math.max(1, newPrice) } : p))
+      prev.map((p) => (p.id === productId ? { ...p, price: safePrice } : p))
     );
+    fetch(`/api/products/${encodeURIComponent(productId)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ price: safePrice }),
+    }).catch(() => {});
     addToast('Product price updated', 'success');
   };
 
@@ -492,16 +535,29 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     setProducts((prev) =>
       prev.map((p) => (p.id === updatedProduct.id ? updatedProduct : p))
     );
+    fetch(`/api/products/${encodeURIComponent(updatedProduct.id)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updatedProduct),
+    }).catch(() => {});
     addToast(`Updated "${updatedProduct.name}"`, 'success');
   };
 
   const addProduct = (newProduct: Product) => {
     setProducts((prev) => [newProduct, ...prev]);
+    fetch('/api/products', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newProduct),
+    }).catch(() => {});
     addToast(`Product "${newProduct.name}" added to catalog`, 'success');
   };
 
   const deleteProduct = (productId: string) => {
     setProducts((prev) => prev.filter((p) => p.id !== productId));
+    fetch(`/api/products/${encodeURIComponent(productId)}`, {
+      method: 'DELETE',
+    }).catch(() => {});
     addToast('Product removed from catalog', 'info');
   };
 
@@ -613,6 +669,11 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         ...prev,
       ];
     });
+    fetch('/api/customers', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...userData, lastLogin: 'Just now' }),
+    }).catch(() => {});
     addToast(`Welcome back, ${userData.name}!`, 'success');
   };
 
@@ -624,9 +685,25 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   // Orders Admin Operations
   const addOrder = (order: Order) => {
     setOrders((prev) => [order, ...prev]);
+    fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(order),
+    }).catch(() => {});
     // Also register/update customer from checkout shipping info
+    const matchEmail = user?.email || `${order.shippingAddress.phone}@customer.faishontrend.in`;
+    fetch('/api/customers', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: order.shippingAddress.name,
+        email: matchEmail,
+        phone: order.shippingAddress.phone,
+        city: order.shippingAddress.city,
+        lastLogin: `Ordered ${order.date}`,
+      }),
+    }).catch(() => {});
     setCustomers((prev) => {
-      const matchEmail = user?.email || `${order.shippingAddress.phone}@customer.faishontrend.in`;
       const existing = prev.find(
         (c) =>
           c.phone === order.shippingAddress.phone ||
@@ -687,6 +764,11 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
           : o
       )
     );
+    fetch(`/api/orders/${encodeURIComponent(orderId)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status, trackingNumber, carrier }),
+    }).catch(() => {});
     addToast(`Order ${orderId} updated to status "${status}"`, 'success');
   };
 
@@ -699,6 +781,11 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       status: customerData.status || 'Active',
     };
     setCustomers((prev) => [newCustomer, ...prev]);
+    fetch('/api/customers', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newCustomer),
+    }).catch(() => {});
     addToast(`Client "${customerData.name}" added`, 'success');
   };
 
@@ -706,11 +793,19 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     setCustomers((prev) =>
       prev.map((c) => (c.id === updated.id ? updated : c))
     );
+    fetch(`/api/customers/${encodeURIComponent(updated.id)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updated),
+    }).catch(() => {});
     addToast(`Client "${updated.name}" updated`, 'success');
   };
 
   const deleteCustomer = (customerId: string) => {
     setCustomers((prev) => prev.filter((c) => c.id !== customerId));
+    fetch(`/api/customers/${encodeURIComponent(customerId)}`, {
+      method: 'DELETE',
+    }).catch(() => {});
     addToast('Client removed', 'info');
   };
 
