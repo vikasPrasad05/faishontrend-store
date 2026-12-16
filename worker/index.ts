@@ -101,13 +101,19 @@ function mapProduct(row: ProductRow) {
 }
 
 function mapOrder(row: OrderRow) {
+  const shippingAddress = JSON.parse(row.shipping_address_json || '{}') as Record<string, unknown>;
+  const customerEmail =
+    typeof shippingAddress.customerEmail === 'string'
+      ? shippingAddress.customerEmail
+      : undefined;
   return {
     id: row.id,
+    customerEmail,
     date: row.date,
     status: row.status,
     items: JSON.parse(row.items_json || '[]'),
     total: row.total,
-    shippingAddress: JSON.parse(row.shipping_address_json || '{}'),
+    shippingAddress,
     paymentMethod: row.payment_method,
     trackingNumber: row.tracking_number || undefined,
     carrier: row.carrier || undefined,
@@ -230,6 +236,10 @@ const worker = {
 
       if (path === '/api/orders' && request.method === 'POST') {
         const o = (await request.json()) as Record<string, unknown>;
+        const shippingPayload = {
+          ...((o.shippingAddress as Record<string, unknown>) || {}),
+          ...(o.customerEmail ? { customerEmail: String(o.customerEmail).toLowerCase() } : {}),
+        };
         await env.DB.prepare(
           `INSERT INTO orders (
             id, date, status, items_json, total, shipping_address_json,
@@ -242,7 +252,7 @@ const worker = {
             o.status || 'Processing',
             JSON.stringify(o.items || []),
             Number(o.total) || 0,
-            JSON.stringify(o.shippingAddress || {}),
+            JSON.stringify(shippingPayload),
             o.paymentMethod || 'UPI',
             o.trackingNumber || null,
             o.carrier || null
@@ -278,6 +288,12 @@ const worker = {
             id
           )
           .run();
+        return json({ ok: true });
+      }
+
+      if (path.startsWith('/api/orders/') && request.method === 'DELETE') {
+        const id = decodeURIComponent(path.replace('/api/orders/', ''));
+        await env.DB.prepare('DELETE FROM orders WHERE id = ?').bind(id).run();
         return json({ ok: true });
       }
 
@@ -374,3 +390,4 @@ const worker = {
 };
 
 export default worker;
+

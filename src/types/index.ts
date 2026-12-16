@@ -88,6 +88,7 @@ export interface Review {
 
 export interface Order {
   id: string;
+  customerEmail?: string;
   date: string;
   status: 'Processing' | 'Confirmed' | 'Packed' | 'Dispatched' | 'Out for Delivery' | 'Delivered' | 'Cancelled';
   items: {

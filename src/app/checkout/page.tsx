@@ -233,6 +233,7 @@ export default function CheckoutPage() {
       if (paymentResult.success) {
         const newOrder = {
           id: generatedOrderId,
+          customerEmail: user?.email?.toLowerCase(),
           date: new Date().toLocaleDateString('en-GB', {
             day: '2-digit',
             month: 'short',

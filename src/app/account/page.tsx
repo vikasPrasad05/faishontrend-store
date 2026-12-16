@@ -24,7 +24,7 @@ function AccountContent() {
     user,
     login,
     logout,
-    orders,
+    userOrders,
     wishlist,
     recentlyViewed,
     addToast,
@@ -92,7 +92,7 @@ function AccountContent() {
               >
                 {[
                   { id: 'profile' as const, label: 'My profile' },
-                  { id: 'orders' as const, label: `My orders (${orders.length})` },
+                  { id: 'orders' as const, label: `My orders (${userOrders.length})` },
                   { id: 'addresses' as const, label: 'Saved addresses' },
                   { id: 'wishlist' as const, label: `Saved items (${wishlist.length})` },
                   { id: 'recent' as const, label: 'Recently viewed' },
@@ -169,15 +169,29 @@ function AccountContent() {
                   <div className="space-y-8">
                     <div className="pb-4 border-b border-[#d9d5cc]">
                       <h2 className="font-editorial text-[28px] font-normal text-[#1a1a1a]">
-                        Consignment history ({orders.length})
+                        Order history ({userOrders.length})
                       </h2>
                       <p className="text-[13px] text-[#6a6a6a] mt-1">
-                        Inspect past orders, track active shipments, and download tax invoices.
+                        View your past orders, track active shipments, and download invoices.
                       </p>
                     </div>
 
+                    {userOrders.length === 0 ? (
+                      <div className="py-12 text-center border border-[#d9d5cc] space-y-4">
+                        <p className="text-[15px] text-[#1a1a1a]">
+                          You haven&apos;t placed any orders yet.
+                        </p>
+                        <Link
+                          href="/collections"
+                          className="link-cta text-[13px] inline-flex items-center gap-1.5"
+                        >
+                          <span>Start shopping</span>
+                          <ArrowRight className="w-3.5 h-3.5 stroke-[1.5]" />
+                        </Link>
+                      </div>
+                    ) : (
                     <div className="divide-y divide-[#d9d5cc]">
-                      {orders.map((order) => (
+                      {userOrders.map((order) => (
                         <div key={order.id} className="py-6 first:pt-0 space-y-5">
                           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
                             <div className="flex items-center gap-3">
@@ -225,7 +239,7 @@ function AccountContent() {
                               href={`/track-order?orderId=${order.id}`}
                               className="link-cta text-[13px]"
                             >
-                              <span>Track consignment</span>
+                              <span>Track order</span>
                               <ArrowRight className="w-3.5 h-3.5 stroke-[1.5]" />
                             </Link>
                             <button
@@ -239,6 +253,7 @@ function AccountContent() {
                         </div>
                       ))}
                     </div>
+                    )}
                   </div>
                 )}
 

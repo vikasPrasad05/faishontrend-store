@@ -80,6 +80,7 @@ export default function AdminPanelPage() {
     deleteProduct,
     orders,
     updateOrderStatus,
+    deleteOrder,
     customers,
     addCustomer,
     updateCustomer,
@@ -945,17 +946,31 @@ export default function AdminPanelPage() {
                           </select>
                         </td>
                         <td className="py-4 px-4 text-right">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSelectedOrder(order);
-                              setTrackingInput(order.trackingNumber || '');
-                            }}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 border border-[#d9d5cc] text-[12px] text-[#1a1a1a] hover:border-[#1a1a1a] cursor-pointer"
-                          >
-                            <Eye className="w-3.5 h-3.5" />
-                            <span>View</span>
-                          </button>
+                          <div className="inline-flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedOrder(order);
+                                setTrackingInput(order.trackingNumber || '');
+                              }}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 border border-[#d9d5cc] text-[12px] text-[#1a1a1a] hover:border-[#1a1a1a] cursor-pointer"
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                              <span>View</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (window.confirm(`Delete order ${order.id}?`)) {
+                                  deleteOrder(order.id);
+                                }
+                              }}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-[#d9d5cc] text-[12px] text-red-700 hover:border-red-700 cursor-pointer"
+                              title="Delete order"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     ))}

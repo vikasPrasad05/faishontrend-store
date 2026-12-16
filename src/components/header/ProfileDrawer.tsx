@@ -11,7 +11,7 @@ interface ProfileDrawerProps {
 }
 
 export default function ProfileDrawer({ isOpen, onClose }: ProfileDrawerProps) {
-  const { user, login, logout, orders, wishlist } = useShop();
+  const { user, login, logout, userOrders, wishlist } = useShop();
 
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
@@ -96,7 +96,7 @@ export default function ProfileDrawer({ isOpen, onClose }: ProfileDrawerProps) {
                     onClick={onClose}
                     className="py-4 flex items-center justify-between text-[14px] text-[#1a1a1a] hover:underline underline-offset-4"
                   >
-                    <span>My orders ({orders.length})</span>
+                    <span>My orders ({userOrders.length})</span>
                     <ArrowRight className="w-4 h-4 stroke-[1.5] text-[#6a6a6a]" />
                   </Link>
                   <Link

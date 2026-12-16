@@ -75,7 +75,7 @@ function TrackOrderContent() {
       <section className="border-b border-[#d9d5cc] py-16 lg:py-20">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a] mb-3">
-            Consignment logistics
+            Order tracking
           </p>
           <h1 className="font-editorial text-[36px] sm:text-[48px] font-normal text-[#1a1a1a] leading-[1.1] tracking-[-0.01em] mb-4">
             Track your order
@@ -192,11 +192,11 @@ function TrackOrderContent() {
                   </div>
                 </div>
 
-                {/* Consignment Contents & Destination */}
+                {/* Order Contents & Destination */}
                 <div className="lg:col-span-6 p-6 sm:p-10 space-y-10">
                   <div>
                     <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a] mb-4">
-                      Consignment contents ({searchedOrder.items.length})
+                      Order items ({searchedOrder.items.length})
                     </p>
                     <div className="divide-y divide-[#d9d5cc] border-t border-b border-[#d9d5cc]">
                       {searchedOrder.items.map((item) => (

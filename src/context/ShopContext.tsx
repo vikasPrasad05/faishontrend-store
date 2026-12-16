@@ -86,8 +86,10 @@ interface ShopContextType {
 
   // Orders Management
   orders: Order[];
+  userOrders: Order[];
   addOrder: (order: Order) => void;
   updateOrderStatus: (orderId: string, status: Order['status'], trackingNumber?: string, carrier?: string) => void;
+  deleteOrder: (orderId: string) => void;
 
   // Customers Directory (Store + Admin)
   customers: CustomerRecord[];
@@ -130,108 +132,8 @@ const AVAILABLE_COUPONS: Record<string, Coupon> = {
   },
 };
 
-const INITIAL_ORDERS: Order[] = [
-  {
-    id: 'IND-89412',
-    date: '28 Sep 2026',
-    status: 'Delivered',
-    items: [
-      {
-        id: 'ft-ts-01',
-        name: 'Calvornis Jacquard Collar Embroidered Polo Shirt',
-        price: 1890,
-        quantity: 2,
-        image: '/clothing/tshirts/tshirt-10.jpg',
-        sku: 'FT-POL-101',
-      },
-      {
-        id: 'ft-sh-03',
-        name: 'The Modern Summer Linen Overshirt',
-        price: 2790,
-        quantity: 1,
-        image: '/clothing/menswear/menswear-14.jpg',
-        sku: 'FT-SH-203',
-      },
-    ],
-    total: 6297,
-    shippingAddress: {
-      name: 'Vikas Sharma',
-      phone: '+91 98230 44120',
-      address: 'Plot 18, MIDC Bhosari, Industrial Estate',
-      city: 'Pune',
-      state: 'Maharashtra',
-      pincode: '411026',
-      gstin: '27AABCV1234F1Z5',
-    },
-    paymentMethod: 'UPI (Google Pay / PhonePe)',
-    trackingNumber: 'DEL-IND-9948201',
-    carrier: 'Delhivery Surface Logistics',
-  },
-  {
-    id: 'IND-87239',
-    date: '15 Aug 2026',
-    status: 'Dispatched',
-    items: [
-      {
-        id: 'ft-jk-01',
-        name: 'Minimalist Espresso Brown Casual Jacket',
-        price: 4290,
-        quantity: 1,
-        image: '/clothing/menswear/menswear-12.jpg',
-        sku: 'FT-JK-301',
-      },
-    ],
-    total: 8490,
-    shippingAddress: {
-      name: 'Ramesh K. Patil',
-      phone: '+91 98230 44120',
-      address: 'Shed 4, Sanand GIDC Phase 2',
-      city: 'Ahmedabad',
-      state: 'Gujarat',
-      pincode: '382170',
-      gstin: '24AAACP4412G1ZM',
-    },
-    paymentMethod: 'Net Banking (HDFC Corporate)',
-    trackingNumber: 'BLU-88291039',
-    carrier: 'BlueDart Express Air',
-  },
-  {
-    id: 'IND-90145',
-    date: '02 Oct 2026',
-    status: 'Processing',
-    items: [
-      {
-        id: 'ft-dn-01',
-        name: 'Summer Casual Linen & Denim Ensemble',
-        price: 3290,
-        quantity: 1,
-        image: '/clothing/menswear/menswear-07.jpg',
-        sku: 'FT-DN-401',
-      },
-      {
-        id: 'ft-ts-02',
-        name: 'Earth Brown Ribbed Knit Polo T-Shirt',
-        price: 1650,
-        quantity: 2,
-        image: '/clothing/tshirts/tshirt-20.jpg',
-        sku: 'FT-POL-102',
-      },
-    ],
-    total: 14890,
-    shippingAddress: {
-      name: 'Karthik Narayanan',
-      phone: '+91 94440 21980',
-      address: 'Plot 71, SIPCOT Industrial Park, Sriperumbudur',
-      city: 'Chennai',
-      state: 'Tamil Nadu',
-      pincode: '602105',
-      gstin: '33AABCK9901P1Z8',
-    },
-    paymentMethod: 'Cash on Delivery (COD Verified)',
-    trackingNumber: 'DEL-CHEN-551029',
-    carrier: 'Delhivery Surface Logistics',
-  },
-];
+const DEMO_ORDER_IDS = new Set(['IND-89412', 'IND-87239', 'IND-90145']);
+const INITIAL_ORDERS: Order[] = [];
 
 const INITIAL_BULK_QUOTES: BulkQuote[] = [
   {
@@ -309,37 +211,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     gstin?: string;
   } | null>(null);
   const [orders, setOrders] = useState<Order[]>(INITIAL_ORDERS);
-  const [customers, setCustomers] = useState<CustomerRecord[]>([
-    {
-      id: 'cust-1',
-      name: 'Vikas Sharma',
-      email: 'procurement@machineworks.in',
-      phone: '+91 98230 44120',
-      company: 'Apex Precision Engineering Pvt Ltd',
-      gstin: '27AABCA1234F1Z6',
-      city: 'Pune',
-      lastLogin: 'Active now',
-      isOnline: true,
-    },
-    {
-      id: 'cust-2',
-      name: 'Ramesh K. Patil',
-      email: 'ramesh.patil@sanandfab.in',
-      phone: '+91 98230 44120',
-      city: 'Ahmedabad',
-      lastLogin: '15 Aug 2026',
-      isOnline: false,
-    },
-    {
-      id: 'cust-3',
-      name: 'Karthik Narayanan',
-      email: 'karthik@sipcotworks.in',
-      phone: '+91 94440 21980',
-      city: 'Chennai',
-      lastLogin: '02 Oct 2026',
-      isOnline: false,
-    },
-  ]);
+  const [customers, setCustomers] = useState<CustomerRecord[]>([]);
   const [bulkQuotes, setBulkQuotes] = useState<BulkQuote[]>(INITIAL_BULK_QUOTES);
   const [contactQueries, setContactQueries] = useState<ContactQuery[]>(INITIAL_QUERIES);
   const [hasHydrated, setHasHydrated] = useState(false);
@@ -360,7 +232,12 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       if (storedRecent) setRecentlyViewed(JSON.parse(storedRecent));
 
       const storedOrders = localStorage.getItem('faishontrend_orders_v1');
-      if (storedOrders) setOrders(JSON.parse(storedOrders));
+      if (storedOrders) {
+        const parsed = JSON.parse(storedOrders) as Order[];
+        if (Array.isArray(parsed)) {
+          setOrders(parsed.filter((o) => !DEMO_ORDER_IDS.has(o.id)));
+        }
+      }
 
       const storedUser = localStorage.getItem('faishontrend_user_v1');
       if (storedUser) setUser(JSON.parse(storedUser));
@@ -395,13 +272,13 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         }
         if (ordRes.ok) {
           const d = (await ordRes.json()) as { orders?: Order[] };
-          if (Array.isArray(d.orders) && d.orders.length > 0) {
-            setOrders(d.orders);
+          if (Array.isArray(d.orders)) {
+            setOrders(d.orders.filter((o) => !DEMO_ORDER_IDS.has(o.id)));
           }
         }
         if (custRes.ok) {
           const d = (await custRes.json()) as { customers?: CustomerRecord[] };
-          if (Array.isArray(d.customers) && d.customers.length > 0) {
+          if (Array.isArray(d.customers)) {
             setCustomers(d.customers);
           }
         }
@@ -684,11 +561,15 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
   // Orders Admin Operations
   const addOrder = (order: Order) => {
-    setOrders((prev) => [order, ...prev]);
+    const orderWithCustomer: Order = {
+      ...order,
+      customerEmail: order.customerEmail || user?.email?.toLowerCase(),
+    };
+    setOrders((prev) => [orderWithCustomer, ...prev]);
     fetch('/api/orders', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(order),
+      body: JSON.stringify(orderWithCustomer),
     }).catch(() => {});
     // Also register/update customer from checkout shipping info
     const matchEmail = user?.email || `${order.shippingAddress.phone}@customer.faishontrend.in`;
@@ -770,6 +651,14 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       body: JSON.stringify({ status, trackingNumber, carrier }),
     }).catch(() => {});
     addToast(`Order ${orderId} updated to status "${status}"`, 'success');
+  };
+
+  const deleteOrder = (orderId: string) => {
+    setOrders((prev) => prev.filter((o) => o.id !== orderId));
+    fetch(`/api/orders/${encodeURIComponent(orderId)}`, {
+      method: 'DELETE',
+    }).catch(() => {});
+    addToast(`Order ${orderId} deleted`, 'info');
   };
 
   // Customers Admin Operations
@@ -909,8 +798,18 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         login,
         logout,
         orders,
+        userOrders: user?.email
+          ? orders.filter(
+              (o) =>
+                (o.customerEmail && o.customerEmail.toLowerCase() === user.email.toLowerCase()) ||
+                (!o.customerEmail &&
+                  Boolean(user.phone) &&
+                  o.shippingAddress?.phone === user.phone)
+            )
+          : [],
         addOrder,
         updateOrderStatus,
+        deleteOrder,
         customers,
         addCustomer,
         updateCustomer,
