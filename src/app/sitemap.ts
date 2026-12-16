@@ -2,6 +2,8 @@ import { MetadataRoute } from 'next';
 import { PRODUCTS } from '@/data/products';
 import { CATEGORIES } from '@/data/categories';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://induspro.in';
 

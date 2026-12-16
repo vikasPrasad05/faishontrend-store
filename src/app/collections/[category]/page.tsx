@@ -9,6 +9,15 @@ interface Props {
   params: Promise<{ category: string }>;
 }
 
+export function generateStaticParams() {
+  const slugs = new Set<string>();
+  CATEGORIES.forEach((cat) => {
+    slugs.add(cat.slug);
+    cat.subcategories.forEach((sub) => slugs.add(sub.slug));
+  });
+  return Array.from(slugs).map((category) => ({ category }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
 
