@@ -21,12 +21,12 @@ export default function BookMyPartsLogo({
       aria-label="FaishonTrend Homepage"
     >
       <span
-        className={`font-editorial text-2xl sm:text-[26px] font-bold tracking-[-0.02em] leading-none ${textColor}`}
+        className={`font-editorial text-[28px] sm:text-[32px] font-bold tracking-[-0.02em] leading-none ${textColor}`}
       >
         FaishonTrend
       </span>
       <span
-        className={`text-[9px] tracking-[0.14em] uppercase opacity-60 leading-none ${textColor}`}
+        className={`text-[10px] tracking-[0.14em] uppercase opacity-60 leading-none ${textColor}`}
       >
         India
       </span>
