@@ -309,10 +309,8 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     gstin?: string;
   } | null>({
     name: 'Vikas Sharma',
-    email: 'procurement@machineworks.in',
+    email: 'vikas@faishontrend.in',
     phone: '+91 98230 44120',
-    company: 'Apex Precision Engineering Pvt Ltd',
-    gstin: '27AABCA1234F1Z6',
   });
   const [orders, setOrders] = useState<Order[]>(INITIAL_ORDERS);
   const [customers, setCustomers] = useState<CustomerRecord[]>([

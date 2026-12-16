@@ -39,3 +39,4 @@ export const INDIA_STATES_CITIES: Record<string, string[]> = {
 };
 
 export const INDIA_STATES = Object.keys(INDIA_STATES_CITIES).sort();
+

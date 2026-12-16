@@ -38,17 +38,15 @@ function AccountContent() {
   const [loginEmail, setLoginEmail] = useState('');
   const [loginName, setLoginName] = useState('');
   const [loginPhone, setLoginPhone] = useState('');
-  const [loginCompany, setLoginCompany] = useState('');
-  const [loginGstin, setLoginGstin] = useState('');
+  const [loginCity, setLoginCity] = useState('');
 
   const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     login({
-      name: loginName || 'Industrial Procurement Officer',
-      email: loginEmail || 'procurement@machineworks.in',
+      name: loginName || loginEmail.split('@')[0] || 'Customer',
+      email: loginEmail,
       phone: loginPhone || '+91 98230 44120',
-      company: loginCompany || 'Apex Precision Engineering Pvt Ltd',
-      gstin: loginGstin || '27AABCA1234F1Z6',
+      ...(loginCity ? { company: loginCity } : {}),
     });
     setActiveTab('profile');
   };
@@ -66,7 +64,7 @@ function AccountContent() {
               {user ? `Welcome, ${user.name}` : 'Sign in or register'}
             </h1>
             <p className="text-[15px] text-[#333333] leading-[1.6] mt-3 max-w-[48ch]">
-              Manage corporate procurement details, track workshop consignments, and download GST tax invoices.
+              Manage your personal profile, track orders, view saved garments, and manage delivery addresses.
             </p>
           </div>
 
@@ -93,9 +91,9 @@ function AccountContent() {
                 className="lg:col-span-3 border-t border-b border-[#d9d5cc] divide-y divide-[#d9d5cc]"
               >
                 {[
-                  { id: 'profile' as const, label: 'Company profile' },
-                  { id: 'orders' as const, label: `Orders (${orders.length})` },
-                  { id: 'addresses' as const, label: 'Delivery locations' },
+                  { id: 'profile' as const, label: 'My profile' },
+                  { id: 'orders' as const, label: `My orders (${orders.length})` },
+                  { id: 'addresses' as const, label: 'Saved addresses' },
                   { id: 'wishlist' as const, label: `Saved items (${wishlist.length})` },
                   { id: 'recent' as const, label: 'Recently viewed' },
                 ].map((tab) => {
@@ -125,55 +123,43 @@ function AccountContent() {
                   <div className="space-y-8">
                     <div className="pb-4 border-b border-[#d9d5cc]">
                       <h2 className="font-editorial text-[28px] font-normal text-[#1a1a1a]">
-                        Company &amp; procurement profile
+                        Personal profile
                       </h2>
                       <p className="text-[13px] text-[#6a6a6a] mt-1">
-                        Details used to prefill orders and issue compliant GST tax invoices.
+                        Your contact details used for faster checkout and order updates.
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div className="border-b border-[#d9d5cc] pb-4">
                         <span className="text-[12px] text-[#6a6a6a] block mb-1">
-                          Procurement officer
+                          Full name
                         </span>
                         <span className="text-[15px] text-[#1a1a1a]">{user.name}</span>
                       </div>
 
                       <div className="border-b border-[#d9d5cc] pb-4">
                         <span className="text-[12px] text-[#6a6a6a] block mb-1">
-                          Organisation
-                        </span>
-                        <span className="text-[15px] text-[#1a1a1a]">
-                          {user.company || 'Not specified'}
-                        </span>
-                      </div>
-
-                      <div className="border-b border-[#d9d5cc] pb-4">
-                        <span className="text-[12px] text-[#6a6a6a] block mb-1">
-                          Business email
+                          Email address
                         </span>
                         <span className="text-[15px] text-[#1a1a1a]">{user.email}</span>
                       </div>
 
                       <div className="border-b border-[#d9d5cc] pb-4">
                         <span className="text-[12px] text-[#6a6a6a] block mb-1">
-                          Registered phone
+                          Mobile number
                         </span>
                         <span className="text-[15px] text-[#1a1a1a]">{user.phone}</span>
                       </div>
-                    </div>
 
-                    <div className="bg-[#ebe7df] border border-[#d9d5cc] p-6 space-y-1.5">
-                      <p className="text-[12px] tracking-[0.06em] uppercase text-[#6a6a6a]">
-                        Verified GSTIN for Input Tax Credit
-                      </p>
-                      <p className="font-editorial text-[24px] text-[#1a1a1a] tracking-[0.02em]">
-                        {user.gstin || '27AABCA1234F1Z6'}
-                      </p>
-                      <p className="text-[13px] text-[#333333] leading-relaxed">
-                        Orders placed under this account automatically generate compliant B2B tax invoices reflecting on the GST Portal.
-                      </p>
+                      <div className="border-b border-[#d9d5cc] pb-4">
+                        <span className="text-[12px] text-[#6a6a6a] block mb-1">
+                          Account type
+                        </span>
+                        <span className="text-[15px] text-[#1a1a1a]">
+                          FaishonTrend Member
+                        </span>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -261,41 +247,38 @@ function AccountContent() {
                   <div className="space-y-8">
                     <div className="pb-4 border-b border-[#d9d5cc]">
                       <h2 className="font-editorial text-[28px] font-normal text-[#1a1a1a]">
-                        Delivery locations
+                        Saved addresses
                       </h2>
                       <p className="text-[13px] text-[#6a6a6a] mt-1">
-                        Saved factory and warehouse destinations for workshop dispatch.
+                        Your saved delivery addresses for faster checkout.
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div className="border border-[#1a1a1a] p-6 space-y-2.5 bg-[#f5f3ee]">
                         <span className="text-[11px] uppercase tracking-[0.06em] text-[#6a6a6a] block">
-                          Primary plant location
+                          Default home address
                         </span>
                         <h3 className="font-editorial text-[22px] text-[#1a1a1a]">
-                          Bhosari Manufacturing Plant
+                          {user.name}
                         </h3>
                         <p className="text-[13px] text-[#333333] leading-relaxed">
-                          Plot 18, MIDC Industrial Area, Bhosari, Pune, Maharashtra 411026
+                          Satellite Road, Ahmedabad, Gujarat 380015
                         </p>
-                        <p className="text-[12px] text-[#6a6a6a]">Contact: +91 98230 44120</p>
-                        <p className="text-[12px] text-[#4a5a3a] pt-1">
-                          GSTIN: 27AABCV1234F1Z5
-                        </p>
+                        <p className="text-[12px] text-[#6a6a6a]">Mobile: {user.phone}</p>
                       </div>
 
                       <div className="border border-[#d9d5cc] p-6 space-y-2.5">
                         <span className="text-[11px] uppercase tracking-[0.06em] text-[#6a6a6a] block">
-                          Secondary warehouse
+                          Work address
                         </span>
                         <h3 className="font-editorial text-[22px] text-[#1a1a1a]">
-                          Sanand Assembly Facility
+                          {user.name}
                         </h3>
                         <p className="text-[13px] text-[#333333] leading-relaxed">
-                          Gate 3, GIDC Industrial Estate, Sanand II, Ahmedabad, Gujarat 382170
+                          CG Road, Navrangpura, Ahmedabad, Gujarat 380009
                         </p>
-                        <p className="text-[12px] text-[#6a6a6a]">Contact: +91 79 4910 2200</p>
+                        <p className="text-[12px] text-[#6a6a6a]">Mobile: {user.phone}</p>
                       </div>
                     </div>
                   </div>
@@ -385,14 +368,14 @@ function AccountContent() {
               <form onSubmit={handleLoginSubmit} className="space-y-5">
                 <div>
                   <label className="block text-[12px] text-[#6a6a6a] mb-2">
-                    Business email address *
+                    Email address *
                   </label>
                   <input
                     type="email"
                     required
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
-                    placeholder="procurement@company.com"
+                    placeholder="you@example.com"
                     className="w-full h-12 px-3 text-[13px] bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
                   />
                 </div>
@@ -414,38 +397,26 @@ function AccountContent() {
                     </div>
                     <div>
                       <label className="block text-[12px] text-[#6a6a6a] mb-2">
-                        Company or workshop name
+                        Mobile number *
                       </label>
                       <input
-                        type="text"
-                        value={loginCompany}
-                        onChange={(e) => setLoginCompany(e.target.value)}
-                        placeholder="e.g. Patel Engineering Works"
+                        type="tel"
+                        required
+                        value={loginPhone}
+                        onChange={(e) => setLoginPhone(e.target.value)}
+                        placeholder="+91 98230 00000"
                         className="w-full h-12 px-3 text-[13px] bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
                       />
                     </div>
                     <div>
                       <label className="block text-[12px] text-[#6a6a6a] mb-2">
-                        GSTIN (for 100% tax credit)
+                        City (Optional)
                       </label>
                       <input
                         type="text"
-                        maxLength={15}
-                        value={loginGstin}
-                        onChange={(e) => setLoginGstin(e.target.value.toUpperCase())}
-                        placeholder="e.g. 27AABCA1234F1Z6"
-                        className="w-full h-12 px-3 text-[13px] bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none uppercase"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[12px] text-[#6a6a6a] mb-2">
-                        Mobile number
-                      </label>
-                      <input
-                        type="tel"
-                        value={loginPhone}
-                        onChange={(e) => setLoginPhone(e.target.value)}
-                        placeholder="+91 98230 00000"
+                        value={loginCity}
+                        onChange={(e) => setLoginCity(e.target.value)}
+                        placeholder="e.g. Ahmedabad"
                         className="w-full h-12 px-3 text-[13px] bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
                       />
                     </div>
