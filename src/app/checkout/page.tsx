@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useShop } from '@/context/ShopContext';
 import { paymentService, PaymentMethodType } from '@/services/payment';
+import { INDIA_STATES, INDIA_STATES_CITIES } from '@/data/indiaLocations';
 import { Lock } from 'lucide-react';
 
 export default function CheckoutPage() {
@@ -364,31 +365,50 @@ export default function CheckoutPage() {
                   </div>
                   <div>
                     <label className="block text-[12px] text-[#6a6a6a] mb-1.5">
+                      State *
+                    </label>
+                    <select
+                      required
+                      value={formData.state}
+                      onChange={(e) => {
+                        const newState = e.target.value;
+                        const cities = INDIA_STATES_CITIES[newState] || [];
+                        setFormData({
+                          ...formData,
+                          state: newState,
+                          city: cities[0] || '',
+                        });
+                      }}
+                      className="w-full h-11 px-3 bg-[#ffffff] border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none cursor-pointer"
+                    >
+                      <option value="">Select state</option>
+                      {INDIA_STATES.map((st) => (
+                        <option key={st} value={st}>
+                          {st}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[12px] text-[#6a6a6a] mb-1.5">
                       City *
                     </label>
-                    <input
-                      type="text"
+                    <select
                       required
                       value={formData.city}
                       onChange={(e) =>
                         setFormData({ ...formData, city: e.target.value })
                       }
-                      className="w-full h-11 px-3 bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[12px] text-[#6a6a6a] mb-1.5">
-                      State *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.state}
-                      onChange={(e) =>
-                        setFormData({ ...formData, state: e.target.value })
-                      }
-                      className="w-full h-11 px-3 bg-transparent border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none"
-                    />
+                      disabled={!formData.state}
+                      className="w-full h-11 px-3 bg-[#ffffff] border border-[#d9d5cc] text-[#1a1a1a] focus:border-[#1a1a1a] focus:outline-none cursor-pointer disabled:opacity-50"
+                    >
+                      <option value="">Select city</option>
+                      {(INDIA_STATES_CITIES[formData.state] || []).map((ct) => (
+                        <option key={ct} value={ct}>
+                          {ct}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                   <div>
                     <label className="block text-[12px] text-[#6a6a6a] mb-1.5">
