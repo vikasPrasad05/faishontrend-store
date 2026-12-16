@@ -21,7 +21,7 @@ export default function BookMyPartsLogo({
       aria-label="FaishonTrend Homepage"
     >
       <span
-        className={`font-editorial text-2xl sm:text-[26px] font-normal tracking-[-0.02em] leading-none ${textColor}`}
+        className={`font-editorial text-2xl sm:text-[26px] font-bold tracking-[-0.02em] leading-none ${textColor}`}
       >
         FaishonTrend
       </span>
