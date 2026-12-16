@@ -9,15 +9,16 @@ import CategoryNav from './CategoryNav';
 import BookMyPartsLogo from './BookMyPartsLogo';
 import MobileDrawer from './MobileDrawer';
 import MobileBottomBar from './MobileBottomBar';
+import ProfileDrawer from './ProfileDrawer';
 import { useShop } from '@/context/ShopContext';
 import { usePathname } from 'next/navigation';
 
 export default function MainHeader() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isAccountOpen, setIsAccountOpen] = useState(false);
+  const [profileDrawerOpen, setProfileDrawerOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { cartCount, user, logout, setIsDrawerOpen } = useShop();
+  const { cartCount, setIsDrawerOpen } = useShop();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -61,85 +62,15 @@ export default function MainHeader() {
               <SearchBar />
             </div>
 
-            {/* Account Dropdown */}
-            <div
-              className="relative"
-              onMouseLeave={() => setIsAccountOpen(false)}
+            {/* Profile Trigger (opens right-side ProfileDrawer) */}
+            <button
+              type="button"
+              onClick={() => setProfileDrawerOpen(true)}
+              className="text-[#1a1a1a] hover:opacity-70 transition-opacity cursor-pointer p-1.5 flex items-center justify-center"
+              aria-label="Open profile drawer"
             >
-              <button
-                type="button"
-                onClick={() => setIsAccountOpen(!isAccountOpen)}
-                onMouseEnter={() => setIsAccountOpen(true)}
-                className="text-[#1a1a1a] hover:opacity-70 transition-opacity cursor-pointer p-1.5 flex items-center justify-center"
-                aria-expanded={isAccountOpen}
-                aria-label="Account profile"
-              >
-                <User className="w-5 h-5 stroke-[1.5]" />
-              </button>
-
-              {isAccountOpen && (
-                <div className="absolute right-0 top-full mt-1 w-56 bg-[#ffffff] border border-[#d9d5cc] z-50 p-4 text-[13px]">
-                  <div className="pb-3 mb-3 border-b border-[#d9d5cc]">
-                    <p className="text-[11px] uppercase tracking-[0.06em] text-[#6a6a6a]">
-                      Account
-                    </p>
-                    <p className="text-[#1a1a1a] mt-0.5 truncate">
-                      {user ? user.name : 'Guest'}
-                    </p>
-                  </div>
-                  <div className="space-y-2">
-                    <Link
-                      href="/account?tab=profile"
-                      onClick={() => setIsAccountOpen(false)}
-                      className="block text-[#333333] hover:text-[#1a1a1a] hover:underline underline-offset-4"
-                    >
-                      Profile &amp; addresses
-                    </Link>
-                    <Link
-                      href="/account?tab=orders"
-                      onClick={() => setIsAccountOpen(false)}
-                      className="block text-[#333333] hover:text-[#1a1a1a] hover:underline underline-offset-4"
-                    >
-                      Orders &amp; tracking
-                    </Link>
-                    <Link
-                      href="/account?tab=wishlist"
-                      onClick={() => setIsAccountOpen(false)}
-                      className="block text-[#333333] hover:text-[#1a1a1a] hover:underline underline-offset-4"
-                    >
-                      Saved items
-                    </Link>
-                    <Link
-                      href="/bulk-order"
-                      onClick={() => setIsAccountOpen(false)}
-                      className="block text-[#333333] hover:text-[#1a1a1a] hover:underline underline-offset-4"
-                    >
-                      Bulk &amp; B2B desk
-                    </Link>
-                  </div>
-                  {user ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        logout();
-                        setIsAccountOpen(false);
-                      }}
-                      className="mt-3 pt-3 border-t border-[#d9d5cc] w-full text-left text-[12px] text-[#8b2e2e] hover:underline cursor-pointer"
-                    >
-                      Sign out
-                    </button>
-                  ) : (
-                    <Link
-                      href="/account"
-                      onClick={() => setIsAccountOpen(false)}
-                      className="mt-3 pt-3 border-t border-[#d9d5cc] block text-[12px] text-[#1a1a1a] underline underline-offset-4"
-                    >
-                      Sign in / Register
-                    </Link>
-                  )}
-                </div>
-              )}
-            </div>
+              <User className="w-5 h-5 stroke-[1.5]" />
+            </button>
 
             {/* Cart Trigger */}
             <button
@@ -159,6 +90,12 @@ export default function MainHeader() {
           </div>
         </div>
       </div>
+
+      {/* Profile Side Drawer */}
+      <ProfileDrawer
+        isOpen={profileDrawerOpen}
+        onClose={() => setProfileDrawerOpen(false)}
+      />
 
       {/* Mobile Drawer */}
       <MobileDrawer
